@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Portfolio Site</title>
+<meta name="description" content="Portfolio of product design and front-end work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a personal site: confident, a little playful, lots of air
+   IDEA a risograph-printed folio: two inks on white paper, overprinted
+   PICTURE a two-ink generated print across the first screen; every project gets its own print plate
+   COLOUR white paper, near-black ink, riso blue dominant, fluorescent pink support, yellow only inside the prints
+   TYPE Archivo expanded 800-900 display + Instrument Sans text
+   LAYOUT laptop: name across the top with role at right, print full width beneath, intro and actions in a row; phone: name, role, print, intro, actions */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101118);--ink:light-dark(#15161c,#eeeef3);--mute:light-dark(#5a5d6b,#a3a6b5);--line:light-dark(#e2e4ea,#272a38);--b:light-dark(#0078bf,#2f9bff);--p:light-dark(#ff48b0,#ff5cbc);--y:light-dark(#ffe800,#ffe14d);--panel:light-dark(#f3f5f9,#181a26);--band:light-dark(#0078bf,#0b4a7a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3,.mark,.mail{font-family:Archivo,"Arial Narrow",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);font-stretch:112%;font-weight:800;line-height:1.05;margin-bottom:24px;text-wrap:balance}
+h3{font-size:20px;font-weight:700;font-stretch:105%;line-height:1.2}
+p{margin:0 0 14px}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--p)}
+:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding-block:10px}
+.top nav{display:flex;flex-wrap:wrap;gap:0 22px}
+.top nav a{display:inline-block;padding:10px 2px;text-decoration:none;font-weight:500}
+.top nav a:hover{text-decoration:underline;text-decoration-color:var(--p)}
+.mark{font-size:18px;font-weight:800;font-stretch:125%;text-decoration:none;padding:10px 0}
+.hero{padding-top:8px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end}
+h1{font-size:clamp(46px,9.4vw,128px);font-stretch:122%;font-weight:900;line-height:.92;letter-spacing:-.035em;text-wrap:balance}
+.who{text-align:right;font-size:17px;line-height:1.45;padding-bottom:6px}
+.who b{display:block;font-weight:600;font-size:18px}
+.who span{display:block;color:var(--mute)}
+.who .open{color:var(--ink)}
+.who .open::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--p);margin-right:8px;vertical-align:1px}
+.art{position:relative;height:clamp(230px,34vw,430px);margin-top:clamp(20px,3vw,36px);background:var(--panel);overflow:hidden}
+.art svg,.pa svg,.dart svg,.cart svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ink{mix-blend-mode:multiply}
+:root[data-theme=dark] .ink{mix-blend-mode:screen}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ink{mix-blend-mode:screen}}
+.intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 48px;margin-top:28px;align-items:start}
+.lede{font-size:clamp(20px,2.2vw,24px);line-height:1.4;margin:0;max-width:30em}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;font:600 16px/1 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:none;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:var(--b);border-color:var(--b);color:#fff}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0;text-align:right}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:28px}
+.bar h2{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:500 15px "Instrument Sans",system-ui,sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--b)}
+.chip[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 28px}
+.card{position:relative}
+.pa{position:relative;aspect-ratio:4/3;background:var(--panel);overflow:hidden;transition:box-shadow .2s,transform .2s}
+.card:hover .pa,.card:focus-within .pa{box-shadow:8px 8px 0 var(--p);transform:translate(-4px,-4px)}
+.ct h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:18px}
+.ct h3 button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.ct h3 button::after{content:"";position:absolute;inset:0}
+.yr{font:500 15px "Instrument Sans",system-ui,sans-serif;color:var(--mute);white-space:nowrap;letter-spacing:0;font-variant-numeric:tabular-nums}
+.rl{color:var(--mute);margin:2px 0 8px;font-size:15px}
+.tg{font-size:14px;color:var(--b);font-weight:500;margin:0}
+.empty{color:var(--mute)}
+.about{border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px 72px}
+.bio p{max-width:62ch}
+.bio p:first-of-type{font-size:20px;line-height:1.45}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.kit h3{font-size:17px;margin-bottom:8px}
+.kit ul{margin:0;padding:0;list-style:none}
+.kit li{padding:3px 0;color:var(--mute)}
+.cv{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.cv li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.cv .y{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.cv b{display:block;font-weight:600}
+.cv span{color:var(--mute)}
+.contact{background:var(--band);color:#fff}
+.contact h2{color:#fff}
+.contact a{color:#fff}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 56px;align-items:stretch}
+.contact p{max-width:46ch;font-size:18px}
+.mail{display:inline-block;margin:8px 0 22px;font-size:clamp(24px,4vw,44px);font-weight:800;font-stretch:110%;overflow-wrap:anywhere;text-decoration-color:var(--p);text-decoration-thickness:4px;text-underline-offset:8px}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn:hover{background:rgb(255 255 255 / .12)}
+.contact .btn.solid{background:#fff;color:#0b3a5e}
+.cart{position:relative;min-height:260px;background:var(--panel)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:56px;padding-top:20px;border-top:1px solid rgb(255 255 255 / .3);font-size:14px;color:rgb(255 255 255 / .85)}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+dialog{width:min(880px,calc(100vw - 32px));max-height:calc(100svh - 32px);padding:0;border:0;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgb(10 12 20 / .62)}
+.dart{position:relative;aspect-ratio:16/7;min-height:200px;background:var(--panel);overflow:hidden}
+.dbody{padding:24px clamp(16px,4vw,40px) 36px}
+.dbody h2{margin-bottom:10px}
+.dsum{font-size:20px;line-height:1.45}
+.dmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px 24px;margin:20px 0;padding:14px 0;border-block:1px solid var(--line)}
+.dmeta dt{font-size:14px;color:var(--mute)}
+.dmeta dd{margin:0;font-weight:500}
+.x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.two,.cgrid,.intro{grid-template-columns:minmax(0,1fr)}.acts{justify-content:flex-start}.note{text-align:left}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:minmax(0,1fr)}.who{text-align:left}.kit{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cv li{grid-template-columns:minmax(0,1fr);gap:2px}.cart{min-height:200px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pa{transition:none}.card:hover .pa,.card:focus-within .pa{transform:none}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-block:10px"><div class="top wrap">
+  <a class="mark" href="#top">Sam Ortega</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<section class="band hero" style="padding-top:8px">
+  <div class="wrap">
+    <div class="head">
+      <h1>Sam Ortega</h1>
+      <p class="who"><b>Product designer and front-end developer</b><span>Lisbon, working remotely</span><span class="open">Open to freelance from February 2027</span></p>
+    </div>
+    <div class="art" id="hero" role="img" aria-label="Two-colour risograph-style print of overlapping circles and a halftone field"></div>
+    <div class="intro">
+      <p class="lede">I design and build interfaces for tools people use every day: bookkeeping, scheduling, field data. The goal is software that feels calm under pressure.</p>
+      <div>
+        <div class="acts">
+          <a class="btn solid" href="#work">See the work</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+        <p class="note">Sample name and content throughout: replace with your own.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="bar">
+      <h2>Selected work</h2>
+      <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap two">
+    <div class="bio">
+      <h2>About</h2>
+      <p>I've spent nine years between design files and code, mostly on products for small teams who need software to get out of their way.</p>
+      <p>I like problems with real constraints: patchy signal, dense data, people in a hurry. I usually take a project from the first interviews to the shipped components, so the decisions made in research survive into the build.</p>
+      <p>Outside client work I print two-colour zines, help run a neighbourhood seed library, and keep a list of every good form I find on the internet.</p>
+      <div class="kit">
+        <div><h3>Design</h3><ul><li>Interaction design</li><li>Design systems</li><li>Prototyping in Figma</li><li>Accessibility audits</li></ul></div>
+        <div><h3>Build</h3><ul><li>HTML and CSS</li><li>TypeScript, React</li><li>SVG and canvas</li><li>Static sites</li></ul></div>
+        <div><h3>Research</h3><ul><li>Interviews</li><li>Usability testing</li><li>Field studies</li><li>Service mapping</li></ul></div>
+      </div>
+    </div>
+    <div>
+      <h2>Experience</h2>
+      <ol class="cv">
+        <li><span class="y">2022–now</span><div><b>Senior product designer</b><span>Fieldnote, remote</span></div></li>
+        <li><span class="y">2019–2022</span><div><b>Product designer</b><span>Harbor Labs, Porto</span></div></li>
+        <li><span class="y">2017–2019</span><div><b>Front-end developer</b><span>Studio Alder, Lisbon</span></div></li>
+        <li><span class="y">2013–2017</span><div><b>BA Communication Design</b><span>University of Lisbon</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div class="cgrid">
+      <div>
+        <h2>Get in touch</h2>
+        <p>I take on one or two freelance projects at a time, usually design and build together. Email is best; I reply within two working days.</p>
+        <a class="mail" id="mail" href="mailto:sam@example.com">sam@example.com</a>
+        <div class="acts" style="justify-content:flex-start">
+          <button class="btn solid" id="copy" type="button">Copy email</button>
+          <a class="btn" href="https://github.com/">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/">LinkedIn</a>
+        </div>
+      </div>
+      <div class="cart" id="cart" aria-hidden="true"></div>
+    </div>
+    <footer class="foot">
+      <span>© <span id="yr">2026</span> Sam Ortega</span>
+      <nav aria-label="Footer"><a href="#work">Work</a><a href="#about">About</a><a href="#top">Back to top</a></nav>
+    </footer>
+  </div>
+</section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <button class="x" id="x" type="button" aria-label="Close">×</button>
+  <div id="dc"></div>
+</dialog>
+
+<script>
+{
+/* Edit your projects here. v picks the print style (0-5), seed varies it. */
+const PROJECTS=[
+ {t:"Ledgerline",year:2026,role:"Lead designer and front-end",tags:["Product","Web"],seed:11,v:0,link:"",
+  sum:"Bookkeeping for freelancers, organised as one running timeline of invoices, expenses and payments.",
+  notes:["Most bookkeeping tools start from accounting categories. Ledgerline starts from the week: what you sent, what came in, what is overdue. Categories are added later, in bulk, when there is time.","I led the design from the first interviews to launch, and built the timeline and invoice editor in React with a small set of components shared with the marketing site."]},
+ {t:"Tidewater Field Kit",year:2025,role:"Product designer and researcher",tags:["Product","Research"],seed:23,v:3,link:"",
+  sum:"An offline-first phone app for coastal survey teams to record sites, photos and measurements.",
+  notes:["Survey crews work on beaches and salt marshes with no signal and wet hands. We ran field sessions with two crews and rebuilt the capture flow around large targets, one question per screen and a visible sync queue.","The result is a form engine the team can configure for each season's survey without a new release."]},
+ {t:"Common Press",year:2025,role:"Identity, web design and build",tags:["Brand","Web"],seed:37,v:1,link:"",
+  sum:"Identity and website for a two-person risograph studio, in the same two inks on paper and on screen.",
+  notes:["The studio prints in blue and fluorescent pink, so the identity does too. The logo is built to survive misregistration, and the website blends its inks so overprints look as they do on paper.","The site is static HTML with a small form for print quotes."]},
+ {t:"Tempo design system",year:2024,role:"Design systems lead",tags:["Product"],seed:41,v:4,link:"",
+  sum:"Components, tokens and guidelines for a suite of scheduling products used by clinics and salons.",
+  notes:["Three products had grown three different calendars. I audited them, agreed one model for time slots with the engineering leads, and shipped a shared calendar, date picker and form set in Figma and in code.","Documentation sits next to the components, with live examples and the reasoning behind each decision."]},
+ {t:"Night Bus",year:2023,role:"Personal project",tags:["Web"],seed:53,v:5,link:"",
+  sum:"An interactive map of a city's overnight bus routes, showing which streets are served at each hour.",
+  notes:["A weekend project that grew. It reads open timetable data, draws each route as a band whose width follows frequency, and lets you scrub through the night from midnight to six.","Built with SVG and a little canvas, no framework."]},
+ {t:"Seed Library",year:2023,role:"Volunteer, design and build",tags:["Web","Brand"],seed:67,v:2,link:"",
+  sum:"Catalogue and lending site for a neighbourhood seed library, run by volunteers from a shared spreadsheet.",
+  notes:["The catalogue lived in a spreadsheet the volunteers already knew how to edit, so the site reads from it directly. Each variety gets a page with sowing months and who donated it.","Hand-drawn seed packets became the identity, and now appear on the library's labels too."]}
+];
+const EMAIL=document.getElementById('mail').textContent.trim();
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=n=>n.toFixed(1);
+const R=seed=>{let s=(seed*9301+49297)%2147483647||1;return()=>(s=s*16807%2147483647)/2147483647};
+const svg=(W,H,defs,y,a,b)=>`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${defs?`<defs>${defs}</defs>`:''}<g class="ink" fill="var(--y)">${y}</g><g class="ink" fill="var(--b)">${a}</g><g class="ink" fill="var(--p)">${b}</g></svg>`;
+
+const plate=(seed,v)=>{
+  const W=400,H=300,r=R(seed),id='k'+seed;let a='',b='',y='',defs='';
+  if(v===0){const cx=140+r()*60,cy=160;a=`<circle cx="${f(cx)}" cy="${cy}" r="108"/>`;b=`<circle cx="${f(cx+96)}" cy="${cy-46}" r="72"/>`;for(let i=0;i<18;i++){const t=i/18*6.283;a+=`<circle cx="${f(cx+Math.cos(t)*155)}" cy="${f(cy+Math.sin(t)*100)}" r="${f(3+r()*5)}"/>`}y=`<circle cx="${f(cx-70)}" cy="${cy+60}" r="26"/>`}
+  else if(v===1){defs=`<clipPath id="${id}"><circle cx="190" cy="155" r="118"/></clipPath>`;let s='';for(let yy=30;yy<290;yy+=18)s+=`<rect x="60" y="${yy}" width="280" height="9"/>`;a=`<g clip-path="url(#${id})">${s}</g>`;b=`<rect x="160" y="44" width="200" height="136" transform="rotate(${f(-14+r()*28)} 260 112)"/>`}
+  else if(v===2){for(let k=1;k<7;k++)a+=`<circle cx="0" cy="${H}" r="${k*52}" fill="none" stroke="var(--b)" stroke-width="20"/>`;b=`<circle cx="${f(285+r()*40)}" cy="${f(80+r()*30)}" r="70"/>`;y=`<circle cx="330" cy="235" r="22"/>`}
+  else if(v===3){const px=110+r()*150,py=90+r()*110;for(let x=12;x<W;x+=20)for(let yy=12;yy<H;yy+=20){const rr=8.5*(1-Math.hypot(x-px,yy-py)/230);if(rr>.7)a+=`<circle cx="${x}" cy="${yy}" r="${f(rr)}"/>`}b=`<ellipse cx="${f(W-px+20)}" cy="${f(H-py+10)}" rx="96" ry="70"/>`}
+  else if(v===4){for(let i=0;i<3;i++)a+=`<rect x="${60+i*70}" y="${50+i*35}" width="170" height="120" rx="10" transform="rotate(${f(-14+r()*28)} ${145+i*70} ${110+i*35})"/>`;b=`<rect x="${f(175+r()*30)}" y="72" width="150" height="150" rx="75"/>`;y=`<rect x="40" y="215" width="90" height="16" rx="8"/>`}
+  else{for(let i=0;i<5;i++){const y0=60+i*44,amp=12+r()*14,ph=r()*6;let d=`M-10 ${y0}`;for(let x=0;x<=W+20;x+=20)d+=`L${x} ${f(y0+Math.sin(x/55+ph)*amp)}`;a+=`<path d="${d}" fill="none" stroke="var(--b)" stroke-width="13" stroke-linejoin="round"/>`}b=`<circle cx="${f(250+r()*70)}" cy="105" r="62"/>`}
+  return svg(W,H,defs,y,a,b);
+};
+
+const hero=()=>{
+  const W=1200,H=440;let a='',b='',y='';
+  for(let x=11;x<W;x+=22)for(let yy=11;yy<H;yy+=22){const rr=10*(1-Math.hypot(x-380,yy-250)/430);if(rr>.8)a+=`<circle cx="${x}" cy="${yy}" r="${f(rr)}"/>`}
+  a+=`<path d="M740 452A240 240 0 0 1 1220 452Z"/>`;
+  b=`<circle cx="575" cy="215" r="185"/>`;for(let i=0;i<5;i++)b+=`<rect x="760" y="${300+i*30}" width="460" height="12"/>`;
+  y=`<circle cx="905" cy="120" r="56"/>`;
+  return svg(W,H,'',y,a,b);
+};
+
+document.getElementById('hero').innerHTML=hero();
+document.getElementById('cart').innerHTML=plate(89,2);
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+const grid=document.getElementById('grid'),chips=document.getElementById('chips');
+const TAGS=['All',...new Set(PROJECTS.flatMap(p=>p.tags))];
+let tag='All';
+const drawChips=()=>{chips.innerHTML=TAGS.map(t=>`<button class="chip" type="button" data-t="${esc(t)}" aria-pressed="${t===tag}">${esc(t)}</button>`).join('')};
+const drawGrid=()=>{
+  const list=PROJECTS.map((p,i)=>[p,i]).filter(([p])=>tag==='All'||p.tags.includes(tag));
+  grid.innerHTML=list.length?list.map(([p,i])=>`<article class="card"><div class="pa">${plate(p.seed,p.v)}</div><div class="ct"><h3><button type="button" data-i="${i}">${esc(p.t)}</button><span class="yr">${esc(p.year)}</span></h3><p class="rl">${esc(p.role)}</p><p>${esc(p.sum)}</p><p class="tg">${p.tags.map(esc).join(', ')}</p></div></article>`).join(''):`<p class="empty">No projects with this tag yet.</p>`;
+};
+chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;tag=c.dataset.t;drawChips();drawGrid()});
+
+const dlg=document.getElementById('dlg'),dc=document.getElementById('dc');
+const open=i=>{
+  const p=PROJECTS[i];if(!p)return;
+  dc.innerHTML=`<div class="dart">${plate(p.seed,p.v)}</div><div class="dbody"><h2 id="dt">${esc(p.t)}</h2><p class="dsum">${esc(p.sum)}</p><dl class="dmeta"><div><dt>Role</dt><dd>${esc(p.role)}</dd></div><div><dt>Year</dt><dd>${esc(p.year)}</dd></div><div><dt>Discipline</dt><dd>${p.tags.map(esc).join(', ')}</dd></div></dl>${p.notes.map(n=>`<p>${esc(n)}</p>`).join('')}${p.link?`<p><a href="${esc(p.link)}">Visit the project</a></p>`:''}</div>`;
+  if(dlg.showModal){dlg.showModal();dlg.scrollTop=0}else dlg.setAttribute('open','');
+};
+grid.addEventListener('click',e=>{const bt=e.target.closest('button[data-i]');if(bt)open(+bt.dataset.i)});
+document.getElementById('x').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+const copy=document.getElementById('copy');
+copy.addEventListener('click',()=>{
+  const done=t=>{copy.textContent=t;setTimeout(()=>copy.textContent='Copy email',2200)};
+  try{navigator.clipboard.writeText(EMAIL).then(()=>done('Copied'),()=>done('Select the address to copy'))}catch(err){done('Select the address to copy')}
+});
+
+drawChips();drawGrid();
+}
+</script>
+</body>
+</html>
