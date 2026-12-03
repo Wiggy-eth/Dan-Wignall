@@ -153,13 +153,14 @@ dialog::backdrop{background:rgb(10 12 20 / .62)}
     <div class="bio">
       <h2>About</h2>
       <p>I study business with a focus on marketing. I'm looking for a winter 2027 co-op where I can put that to work on real campaigns, research and brand projects.</p>
-      <p>The best way to reach me, or to see my experience, is LinkedIn.</p>
+      <p>Email me at <a href="mailto:danwig2@gmail.com">danwig2@gmail.com</a>, or see my experience on LinkedIn.</p>
     </div>
     <div>
       <h2>At a glance</h2>
       <ol class="cv">
         <li><span class="y">Studying</span><div><b>Business, Marketing</b></div></li>
         <li><span class="y">Looking for</span><div><b>Co-op placement</b><span>Winter 2027</span></div></li>
+        <li><span class="y">Email</span><div><b><a href="mailto:danwig2@gmail.com">danwig2@gmail.com</a></b></div></li>
         <li><span class="y">Find me</span><div><b><a href="https://www.linkedin.com/in/dan-wignall/">LinkedIn</a></b><span><a href="https://github.com/Wiggy-eth">GitHub</a></span></div></li>
       </ol>
     </div>
@@ -171,10 +172,11 @@ dialog::backdrop{background:rgb(10 12 20 / .62)}
     <div class="cgrid">
       <div>
         <h2>Get in touch</h2>
-        <p>Hiring for a winter 2027 co-op? Message me on LinkedIn.</p>
-        <a class="mail" href="https://www.linkedin.com/in/dan-wignall/">linkedin.com/in/dan-wignall</a>
+        <p>Hiring for a winter 2027 co-op? Email me or message me on LinkedIn.</p>
+        <a class="mail" id="mail" href="mailto:danwig2@gmail.com">danwig2@gmail.com</a>
         <div class="acts" style="justify-content:flex-start">
-          <a class="btn solid" href="https://www.linkedin.com/in/dan-wignall/">Message on LinkedIn</a>
+          <button class="btn solid" id="copy" type="button">Copy email</button>
+          <a class="btn" href="https://www.linkedin.com/in/dan-wignall/">LinkedIn</a>
           <a class="btn" href="https://github.com/Wiggy-eth">GitHub</a>
         </div>
       </div>
@@ -251,6 +253,11 @@ grid.addEventListener('click',e=>{const bt=e.target.closest('button[data-i]');if
 document.getElementById('x').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
+const copy=document.getElementById('copy'),EMAIL=document.getElementById('mail').textContent.trim();
+copy.addEventListener('click',()=>{
+  const done=t=>{copy.textContent=t;setTimeout(()=>copy.textContent='Copy email',2200)};
+  try{navigator.clipboard.writeText(EMAIL).then(()=>done('Copied'),()=>done('Select the address to copy'))}catch(err){done('Select the address to copy')}
+});
 if(PROJECTS.length){document.getElementById('work').hidden=false;document.getElementById('navwork').hidden=false;drawChips();drawGrid()}
 }
 </script>
