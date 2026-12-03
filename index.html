@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Personal Portfolio Site</title>
-<meta name="description" content="Portfolio of product design and front-end work.">
+<title>Dan Wignall</title>
+<meta name="description" content="Dan Wignall, business student specialising in marketing, open to a winter 2027 co-op.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,6 +19,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:24px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -81,7 +82,7 @@ h1{font-size:clamp(46px,9.4vw,128px);font-stretch:122%;font-weight:900;line-heig
 .kit ul{margin:0;padding:0;list-style:none}
 .kit li{padding:3px 0;color:var(--mute)}
 .cv{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
-.cv li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.cv li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
 .cv .y{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
 .cv b{display:block;font-weight:600}
 .cv span{color:var(--mute)}
@@ -90,7 +91,7 @@ h1{font-size:clamp(46px,9.4vw,128px);font-stretch:122%;font-weight:900;line-heig
 .contact a{color:#fff}
 .cgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 56px;align-items:stretch}
 .contact p{max-width:46ch;font-size:18px}
-.mail{display:inline-block;margin:8px 0 22px;font-size:clamp(24px,4vw,44px);font-weight:800;font-stretch:110%;overflow-wrap:anywhere;text-decoration-color:var(--p);text-decoration-thickness:4px;text-underline-offset:8px}
+.mail{display:inline-block;margin:8px 0 22px;font-size:clamp(22px,3.4vw,38px);font-weight:800;font-stretch:110%;overflow-wrap:anywhere;text-decoration-color:var(--p);text-decoration-thickness:4px;text-underline-offset:8px}
 .contact .btn{border-color:#fff;color:#fff}
 .contact .btn:hover{background:rgb(255 255 255 / .12)}
 .contact .btn.solid{background:#fff;color:#0b3a5e}
@@ -115,32 +116,29 @@ dialog::backdrop{background:rgb(10 12 20 / .62)}
 </head>
 <body>
 <header class="band" style="padding-block:10px"><div class="top wrap">
-  <a class="mark" href="#top">Sam Ortega</a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <a class="mark" href="#top">Dan Wignall</a>
+  <nav aria-label="Main"><a href="#work" id="navwork" hidden>Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main id="top">
 <section class="band hero" style="padding-top:8px">
   <div class="wrap">
     <div class="head">
-      <h1>Sam Ortega</h1>
-      <p class="who"><b>Product designer and front-end developer</b><span>Lisbon, working remotely</span><span class="open">Open to freelance from February 2027</span></p>
+      <h1>Dan Wignall</h1>
+      <p class="who"><b>Business student, Marketing</b><span class="open">Open to a winter 2027 co-op</span></p>
     </div>
     <div class="art" id="hero" role="img" aria-label="Two-colour risograph-style print of overlapping circles and a halftone field"></div>
     <div class="intro">
-      <p class="lede">I design and build interfaces for tools people use every day: bookkeeping, scheduling, field data. The goal is software that feels calm under pressure.</p>
-      <div>
-        <div class="acts">
-          <a class="btn solid" href="#work">See the work</a>
-          <a class="btn" href="#contact">Get in touch</a>
-        </div>
-        <p class="note">Sample name and content throughout: replace with your own.</p>
+      <p class="lede">I'm a business student specialising in marketing, looking for a co-op placement for winter 2027.</p>
+      <div class="acts">
+        <a class="btn solid" href="https://www.linkedin.com/in/dan-wignall/">LinkedIn</a>
+        <a class="btn" href="https://github.com/Wiggy-eth">GitHub</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="work">
+<section class="band" id="work" hidden>
   <div class="wrap">
     <div class="bar">
       <h2>Selected work</h2>
@@ -154,22 +152,15 @@ dialog::backdrop{background:rgb(10 12 20 / .62)}
   <div class="wrap two">
     <div class="bio">
       <h2>About</h2>
-      <p>I've spent nine years between design files and code, mostly on products for small teams who need software to get out of their way.</p>
-      <p>I like problems with real constraints: patchy signal, dense data, people in a hurry. I usually take a project from the first interviews to the shipped components, so the decisions made in research survive into the build.</p>
-      <p>Outside client work I print two-colour zines, help run a neighbourhood seed library, and keep a list of every good form I find on the internet.</p>
-      <div class="kit">
-        <div><h3>Design</h3><ul><li>Interaction design</li><li>Design systems</li><li>Prototyping in Figma</li><li>Accessibility audits</li></ul></div>
-        <div><h3>Build</h3><ul><li>HTML and CSS</li><li>TypeScript, React</li><li>SVG and canvas</li><li>Static sites</li></ul></div>
-        <div><h3>Research</h3><ul><li>Interviews</li><li>Usability testing</li><li>Field studies</li><li>Service mapping</li></ul></div>
-      </div>
+      <p>I study business with a focus on marketing. I'm looking for a winter 2027 co-op where I can put that to work on real campaigns, research and brand projects.</p>
+      <p>The best way to reach me, or to see my experience, is LinkedIn.</p>
     </div>
     <div>
-      <h2>Experience</h2>
+      <h2>At a glance</h2>
       <ol class="cv">
-        <li><span class="y">2022–now</span><div><b>Senior product designer</b><span>Fieldnote, remote</span></div></li>
-        <li><span class="y">2019–2022</span><div><b>Product designer</b><span>Harbor Labs, Porto</span></div></li>
-        <li><span class="y">2017–2019</span><div><b>Front-end developer</b><span>Studio Alder, Lisbon</span></div></li>
-        <li><span class="y">2013–2017</span><div><b>BA Communication Design</b><span>University of Lisbon</span></div></li>
+        <li><span class="y">Studying</span><div><b>Business, Marketing</b></div></li>
+        <li><span class="y">Looking for</span><div><b>Co-op placement</b><span>Winter 2027</span></div></li>
+        <li><span class="y">Find me</span><div><b><a href="https://www.linkedin.com/in/dan-wignall/">LinkedIn</a></b><span><a href="https://github.com/Wiggy-eth">GitHub</a></span></div></li>
       </ol>
     </div>
   </div>
@@ -180,19 +171,18 @@ dialog::backdrop{background:rgb(10 12 20 / .62)}
     <div class="cgrid">
       <div>
         <h2>Get in touch</h2>
-        <p>I take on one or two freelance projects at a time, usually design and build together. Email is best; I reply within two working days.</p>
-        <a class="mail" id="mail" href="mailto:sam@example.com">sam@example.com</a>
+        <p>Hiring for a winter 2027 co-op? Message me on LinkedIn.</p>
+        <a class="mail" href="https://www.linkedin.com/in/dan-wignall/">linkedin.com/in/dan-wignall</a>
         <div class="acts" style="justify-content:flex-start">
-          <button class="btn solid" id="copy" type="button">Copy email</button>
-          <a class="btn" href="https://github.com/">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/">LinkedIn</a>
+          <a class="btn solid" href="https://www.linkedin.com/in/dan-wignall/">Message on LinkedIn</a>
+          <a class="btn" href="https://github.com/Wiggy-eth">GitHub</a>
         </div>
       </div>
       <div class="cart" id="cart" aria-hidden="true"></div>
     </div>
     <footer class="foot">
-      <span>© <span id="yr">2026</span> Sam Ortega</span>
-      <nav aria-label="Footer"><a href="#work">Work</a><a href="#about">About</a><a href="#top">Back to top</a></nav>
+      <span>© <span id="yr">2026</span> Dan Wignall</span>
+      <nav aria-label="Footer"><a href="#about">About</a><a href="#top">Back to top</a></nav>
     </footer>
   </div>
 </section>
@@ -206,27 +196,11 @@ dialog::backdrop{background:rgb(10 12 20 / .62)}
 <script>
 {
 /* Edit your projects here. v picks the print style (0-5), seed varies it. */
-const PROJECTS=[
- {t:"Ledgerline",year:2026,role:"Lead designer and front-end",tags:["Product","Web"],seed:11,v:0,link:"",
-  sum:"Bookkeeping for freelancers, organised as one running timeline of invoices, expenses and payments.",
-  notes:["Most bookkeeping tools start from accounting categories. Ledgerline starts from the week: what you sent, what came in, what is overdue. Categories are added later, in bulk, when there is time.","I led the design from the first interviews to launch, and built the timeline and invoice editor in React with a small set of components shared with the marketing site."]},
- {t:"Tidewater Field Kit",year:2025,role:"Product designer and researcher",tags:["Product","Research"],seed:23,v:3,link:"",
-  sum:"An offline-first phone app for coastal survey teams to record sites, photos and measurements.",
-  notes:["Survey crews work on beaches and salt marshes with no signal and wet hands. We ran field sessions with two crews and rebuilt the capture flow around large targets, one question per screen and a visible sync queue.","The result is a form engine the team can configure for each season's survey without a new release."]},
- {t:"Common Press",year:2025,role:"Identity, web design and build",tags:["Brand","Web"],seed:37,v:1,link:"",
-  sum:"Identity and website for a two-person risograph studio, in the same two inks on paper and on screen.",
-  notes:["The studio prints in blue and fluorescent pink, so the identity does too. The logo is built to survive misregistration, and the website blends its inks so overprints look as they do on paper.","The site is static HTML with a small form for print quotes."]},
- {t:"Tempo design system",year:2024,role:"Design systems lead",tags:["Product"],seed:41,v:4,link:"",
-  sum:"Components, tokens and guidelines for a suite of scheduling products used by clinics and salons.",
-  notes:["Three products had grown three different calendars. I audited them, agreed one model for time slots with the engineering leads, and shipped a shared calendar, date picker and form set in Figma and in code.","Documentation sits next to the components, with live examples and the reasoning behind each decision."]},
- {t:"Night Bus",year:2023,role:"Personal project",tags:["Web"],seed:53,v:5,link:"",
-  sum:"An interactive map of a city's overnight bus routes, showing which streets are served at each hour.",
-  notes:["A weekend project that grew. It reads open timetable data, draws each route as a band whose width follows frequency, and lets you scrub through the night from midnight to six.","Built with SVG and a little canvas, no framework."]},
- {t:"Seed Library",year:2023,role:"Volunteer, design and build",tags:["Web","Brand"],seed:67,v:2,link:"",
-  sum:"Catalogue and lending site for a neighbourhood seed library, run by volunteers from a shared spreadsheet.",
-  notes:["The catalogue lived in a spreadsheet the volunteers already knew how to edit, so the site reads from it directly. Each variety gets a page with sowing months and who donated it.","Hand-drawn seed packets became the identity, and now appear on the library's labels too."]}
-];
-const EMAIL=document.getElementById('mail').textContent.trim();
+/* Add projects here to show the Work section, e.g.
+ {t:"Campaign name",year:2026,role:"Your role",tags:["Marketing"],seed:11,v:0,link:"",
+  sum:"One-line summary.",notes:["A paragraph about what you did."]},
+*/
+const PROJECTS=[];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f=n=>n.toFixed(1);
@@ -277,13 +251,7 @@ grid.addEventListener('click',e=>{const bt=e.target.closest('button[data-i]');if
 document.getElementById('x').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
-const copy=document.getElementById('copy');
-copy.addEventListener('click',()=>{
-  const done=t=>{copy.textContent=t;setTimeout(()=>copy.textContent='Copy email',2200)};
-  try{navigator.clipboard.writeText(EMAIL).then(()=>done('Copied'),()=>done('Select the address to copy'))}catch(err){done('Select the address to copy')}
-});
-
-drawChips();drawGrid();
+if(PROJECTS.length){document.getElementById('work').hidden=false;document.getElementById('navwork').hidden=false;drawChips();drawGrid()}
 }
 </script>
 </body>
