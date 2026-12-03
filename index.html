@@ -9,256 +9,156 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion, a personal site: confident, a little playful, lots of air
-   IDEA a risograph-printed folio: two inks on white paper, overprinted
-   PICTURE a two-ink generated print across the first screen; every project gets its own print plate
-   COLOUR white paper, near-black ink, riso blue dominant, fluorescent pink support, yellow only inside the prints
-   TYPE Archivo expanded 800-900 display + Instrument Sans text
-   LAYOUT laptop: name across the top with role at right, print full width beneath, intro and actions in a row; phone: name, role, print, intro, actions */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101118);--ink:light-dark(#15161c,#eeeef3);--mute:light-dark(#5a5d6b,#a3a6b5);--line:light-dark(#e2e4ea,#272a38);--b:light-dark(#0078bf,#2f9bff);--p:light-dark(#ff48b0,#ff5cbc);--y:light-dark(#ffe800,#ffe14d);--panel:light-dark(#f3f5f9,#181a26);--band:light-dark(#0078bf,#0b4a7a)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* VOICE a personal site: confident, a little playful, compact
+   IDEA a risograph-printed card: two inks on white paper, overprinted
+   PICTURE a two-ink print across the first screen
+   COLOUR white paper, near-black ink, riso blue, fluorescent pink, yellow only in the print
+   TYPE Archivo expanded 900 display + Instrument Sans text
+   LAYOUT name and status on top, print beneath, then one band with about and contact side by side; phone stacks */
+:root{color-scheme:light;--bg:#fff;--ink:#15161c;--mute:#5a5d6b;--line:#e2e4ea;--b:#0078bf;--p:#ff48b0;--y:#ffe800;--panel:#f3f5f9;--blend:multiply}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101118;--ink:#eeeef3;--mute:#a3a6b5;--line:#272a38;--b:#2f9bff;--p:#ff5cbc;--y:#ffe14d;--panel:#181a26;--blend:screen}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101118;--ink:#eeeef3;--mute:#a3a6b5;--line:#272a38;--b:#2f9bff;--p:#ff5cbc;--y:#ffe14d;--panel:#181a26;--blend:screen}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:24px;scroll-behavior:smooth}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin-inline:auto}
-h1,h2,h3,.mark,.mail{font-family:Archivo,"Arial Narrow",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
-h2{font-size:clamp(32px,4.4vw,48px);font-stretch:112%;font-weight:800;line-height:1.05;margin-bottom:24px;text-wrap:balance}
-h3{font-size:20px;font-weight:700;font-stretch:105%;line-height:1.2}
-p{margin:0 0 14px}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);font-stretch:112%;font-weight:800;line-height:1.05;margin-bottom:16px}
+h3{font-size:20px;font-weight:700;line-height:1.2}
+p{margin:0 0 12px}
 a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--p)}
 :focus-visible{outline:3px solid var(--p);outline-offset:3px}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding-block:10px}
-.top nav{display:flex;flex-wrap:wrap;gap:0 22px}
-.top nav a{display:inline-block;padding:10px 2px;text-decoration:none;font-weight:500}
-.top nav a:hover{text-decoration:underline;text-decoration-color:var(--p)}
-.mark{font-size:18px;font-weight:800;font-stretch:125%;text-decoration:none;padding:10px 0}
-.hero{padding-top:8px}
-.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end}
-h1{font-size:clamp(46px,9.4vw,128px);font-stretch:122%;font-weight:900;line-height:.92;letter-spacing:-.035em;text-wrap:balance}
-.who{text-align:right;font-size:17px;line-height:1.45;padding-bottom:6px}
-.who b{display:block;font-weight:600;font-size:18px}
-.who span{display:block;color:var(--mute)}
-.who .open{color:var(--ink)}
-.who .open::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--p);margin-right:8px;vertical-align:1px}
-.art{position:relative;height:clamp(230px,34vw,430px);margin-top:clamp(20px,3vw,36px);background:var(--panel);overflow:hidden}
-.art svg,.pa svg,.dart svg,.cart svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ink{mix-blend-mode:multiply}
-:root[data-theme=dark] .ink{mix-blend-mode:screen}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ink{mix-blend-mode:screen}}
-.intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 48px;margin-top:28px;align-items:start}
-.lede{font-size:clamp(20px,2.2vw,24px);line-height:1.4;margin:0;max-width:30em}
-.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 40px;align-items:end}
+h1{font-size:clamp(46px,8.6vw,112px);font-stretch:122%;font-weight:900;line-height:.92;letter-spacing:-.035em}
+.who{text-align:right;margin:0;padding-bottom:6px;line-height:1.45}
+.who b{display:block;font-size:18px;font-weight:600}
+.who span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--p);margin-right:8px;vertical-align:1px}
+.art{position:relative;height:clamp(200px,28vw,340px);margin-top:clamp(18px,2.5vw,30px);background:var(--panel);overflow:hidden}
+.art svg,.pa svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ink{mix-blend-mode:var(--blend)}
+.cb{fill:var(--b)}.cp{fill:var(--p)}.cy{fill:var(--y)}.sb{fill:none;stroke:var(--b)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;font:600 16px/1 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:none;text-decoration:none;cursor:pointer;white-space:nowrap}
-.btn:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.btn:hover{border-color:var(--b);color:var(--b)}
 .btn.solid{background:var(--ink);color:var(--bg)}
 .btn.solid:hover{background:var(--b);border-color:var(--b);color:#fff}
-.note{font-size:13px;color:var(--mute);margin:14px 0 0;text-align:right}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:28px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 64px;border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}
+.lede{font-size:clamp(19px,2vw,22px);line-height:1.45;max-width:34em}
+.list{list-style:none;margin:0 0 20px;padding:0;border-bottom:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.list .k{color:var(--mute)}
+.list a{font-weight:600;overflow-wrap:anywhere}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:24px}
 .bar h2{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:500 15px "Instrument Sans",system-ui,sans-serif;cursor:pointer}
-.chip:hover{border-color:var(--b)}
 .chip[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 28px}
-.card{position:relative}
-.pa{position:relative;aspect-ratio:4/3;background:var(--panel);overflow:hidden;transition:box-shadow .2s,transform .2s}
-.card:hover .pa,.card:focus-within .pa{box-shadow:8px 8px 0 var(--p);transform:translate(-4px,-4px)}
-.ct h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:18px}
-.ct h3 button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
-.ct h3 button::after{content:"";position:absolute;inset:0}
-.yr{font:500 15px "Instrument Sans",system-ui,sans-serif;color:var(--mute);white-space:nowrap;letter-spacing:0;font-variant-numeric:tabular-nums}
-.rl{color:var(--mute);margin:2px 0 8px;font-size:15px}
-.tg{font-size:14px;color:var(--b);font-weight:500;margin:0}
-.empty{color:var(--mute)}
-.about{border-top:1px solid var(--line)}
-.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px 72px}
-.bio p{max-width:62ch}
-.bio p:first-of-type{font-size:20px;line-height:1.45}
-.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
-.kit h3{font-size:17px;margin-bottom:8px}
-.kit ul{margin:0;padding:0;list-style:none}
-.kit li{padding:3px 0;color:var(--mute)}
-.cv{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
-.cv li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.cv .y{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
-.cv b{display:block;font-weight:600}
-.cv span{color:var(--mute)}
-.contact{background:var(--band);color:#fff}
-.contact h2{color:#fff}
-.contact a{color:#fff}
-.cgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 56px;align-items:stretch}
-.contact p{max-width:46ch;font-size:18px}
-.mail{display:inline-block;margin:8px 0 22px;font-size:clamp(22px,3.4vw,38px);font-weight:800;font-stretch:110%;overflow-wrap:anywhere;text-decoration-color:var(--p);text-decoration-thickness:4px;text-underline-offset:8px}
-.contact .btn{border-color:#fff;color:#fff}
-.contact .btn:hover{background:rgb(255 255 255 / .12)}
-.contact .btn.solid{background:#fff;color:#0b3a5e}
-.cart{position:relative;min-height:260px;background:var(--panel)}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:56px;padding-top:20px;border-top:1px solid rgb(255 255 255 / .3);font-size:14px;color:rgb(255 255 255 / .85)}
-.foot nav{display:flex;flex-wrap:wrap;gap:4px 20px}
-dialog{width:min(880px,calc(100vw - 32px));max-height:calc(100svh - 32px);padding:0;border:0;background:var(--bg);color:var(--ink);overflow:auto}
-dialog::backdrop{background:rgb(10 12 20 / .62)}
-.dart{position:relative;aspect-ratio:16/7;min-height:200px;background:var(--panel);overflow:hidden}
-.dbody{padding:24px clamp(16px,4vw,40px) 36px}
-.dbody h2{margin-bottom:10px}
-.dsum{font-size:20px;line-height:1.45}
-.dmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px 24px;margin:20px 0;padding:14px 0;border-block:1px solid var(--line)}
-.dmeta dt{font-size:14px;color:var(--mute)}
-.dmeta dd{margin:0;font-weight:500}
-.x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}
+.pa{position:relative;aspect-ratio:4/3;background:var(--panel);overflow:hidden}
+.ct h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
+.yr{font:500 15px "Instrument Sans",system-ui,sans-serif;color:var(--mute);white-space:nowrap}
+.rl{color:var(--mute);margin:2px 0 6px;font-size:15px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.two,.cgrid,.intro{grid-template-columns:minmax(0,1fr)}.acts{justify-content:flex-start}.note{text-align:left}}
-@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:minmax(0,1fr)}.who{text-align:left}.kit{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cv li{grid-template-columns:minmax(0,1fr);gap:2px}.cart{min-height:200px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pa{transition:none}.card:hover .pa,.card:focus-within .pa{transform:none}}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}.who{text-align:left}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="band" style="padding-block:10px"><div class="top wrap">
-  <a class="mark" href="#top">Dan Wignall</a>
-  <nav aria-label="Main"><a href="#work" id="navwork" hidden>Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-</div></header>
-
-<main id="top">
-<section class="band hero" style="padding-top:8px">
+<main class="band" id="top">
   <div class="wrap">
     <div class="head">
       <h1>Dan Wignall</h1>
-      <p class="who"><b>Business student, Marketing</b><span class="open">Open to a winter 2027 co-op</span></p>
+      <p class="who"><b>Business student, Marketing</b><span>Open to a winter 2027 co-op</span></p>
     </div>
     <div class="art" id="hero" role="img" aria-label="Two-colour risograph-style print of overlapping circles and a halftone field"></div>
-    <div class="intro">
-      <p class="lede">I'm a business student specialising in marketing, looking for a co-op placement for winter 2027.</p>
-      <div class="acts">
-        <a class="btn solid" href="https://www.linkedin.com/in/dan-wignall/">LinkedIn</a>
-        <a class="btn" href="https://github.com/Wiggy-eth">GitHub</a>
-      </div>
-    </div>
   </div>
-</section>
+</main>
 
 <section class="band" id="work" hidden>
   <div class="wrap">
-    <div class="bar">
-      <h2>Selected work</h2>
-      <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
-    </div>
+    <div class="bar"><h2>Work</h2><div class="chips" id="chips" role="group" aria-label="Filter projects"></div></div>
     <div class="grid" id="grid"></div>
   </div>
 </section>
 
-<section class="band about" id="about">
+<section class="band" id="about" style="padding-top:0">
   <div class="wrap two">
-    <div class="bio">
-      <h2>About</h2>
-      <p>I study business with a focus on marketing. I'm looking for a winter 2027 co-op where I can put that to work on real campaigns, research and brand projects.</p>
-      <p>Email me at <a href="mailto:danwig2@gmail.com">danwig2@gmail.com</a>, or see my experience on LinkedIn.</p>
-    </div>
     <div>
-      <h2>At a glance</h2>
-      <ol class="cv">
-        <li><span class="y">Studying</span><div><b>Business, Marketing</b></div></li>
-        <li><span class="y">Looking for</span><div><b>Co-op placement</b><span>Winter 2027</span></div></li>
-        <li><span class="y">Email</span><div><b><a href="mailto:danwig2@gmail.com">danwig2@gmail.com</a></b></div></li>
-        <li><span class="y">Find me</span><div><b><a href="https://www.linkedin.com/in/dan-wignall/">LinkedIn</a></b><span><a href="https://github.com/Wiggy-eth">GitHub</a></span></div></li>
-      </ol>
+      <h2>About</h2>
+      <p class="lede">I study business with a focus on marketing, and I'm looking for a winter 2027 co-op where I can work on real campaigns, research and brand projects.</p>
     </div>
-  </div>
-</section>
-
-<section class="band contact" id="contact">
-  <div class="wrap">
-    <div class="cgrid">
-      <div>
-        <h2>Get in touch</h2>
-        <p>Hiring for a winter 2027 co-op? Email me or message me on LinkedIn.</p>
-        <a class="mail" id="mail" href="mailto:danwig2@gmail.com">danwig2@gmail.com</a>
-        <div class="acts" style="justify-content:flex-start">
-          <button class="btn solid" id="copy" type="button">Copy email</button>
-          <a class="btn" href="https://www.linkedin.com/in/dan-wignall/">LinkedIn</a>
-          <a class="btn" href="https://github.com/Wiggy-eth">GitHub</a>
-        </div>
+    <div id="contact">
+      <h2>Contact</h2>
+      <ul class="list">
+        <li><span class="k">Email</span><a id="mail" href="mailto:danwig2@gmail.com">danwig2@gmail.com</a></li>
+        <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/dan-wignall/">in/dan-wignall</a></li>
+        <li><span class="k">GitHub</span><a href="https://github.com/Wiggy-eth">Wiggy-eth</a></li>
+      </ul>
+      <div class="acts">
+        <button class="btn solid" id="copy" type="button">Copy email</button>
+        <a class="btn" href="https://www.linkedin.com/in/dan-wignall/">Message on LinkedIn</a>
       </div>
-      <div class="cart" id="cart" aria-hidden="true"></div>
     </div>
-    <footer class="foot">
-      <span>© <span id="yr">2026</span> Dan Wignall</span>
-      <nav aria-label="Footer"><a href="#about">About</a><a href="#top">Back to top</a></nav>
-    </footer>
   </div>
+  <footer class="wrap" style="margin-top:40px"><span>© <span id="yr">2026</span> Dan Wignall</span><a href="#top">Back to top</a></footer>
 </section>
-</main>
-
-<dialog id="dlg" aria-labelledby="dt">
-  <button class="x" id="x" type="button" aria-label="Close">×</button>
-  <div id="dc"></div>
-</dialog>
 
 <script>
 {
-/* Edit your projects here. v picks the print style (0-5), seed varies it. */
-/* Add projects here to show the Work section, e.g.
- {t:"Campaign name",year:2026,role:"Your role",tags:["Marketing"],seed:11,v:0,link:"",
-  sum:"One-line summary.",notes:["A paragraph about what you did."]},
-*/
+/* Add projects here and a Work section appears, e.g.
+ {t:"Campaign name",year:2026,role:"Your role",tags:["Marketing"],seed:11,v:0,
+  sum:"One or two lines on what you did."},
+ v picks the print style (0-5), seed varies it. */
 const PROJECTS=[];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f=n=>n.toFixed(1);
 const R=seed=>{let s=(seed*9301+49297)%2147483647||1;return()=>(s=s*16807%2147483647)/2147483647};
-const svg=(W,H,defs,y,a,b)=>`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${defs?`<defs>${defs}</defs>`:''}<g class="ink" fill="var(--y)">${y}</g><g class="ink" fill="var(--b)">${a}</g><g class="ink" fill="var(--p)">${b}</g></svg>`;
+const svg=(W,H,defs,y,a,b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${defs?`<defs>${defs}</defs>`:''}<g class="ink cy">${y}</g><g class="ink cb">${a}</g><g class="ink cp">${b}</g></svg>`;
 
 const plate=(seed,v)=>{
   const W=400,H=300,r=R(seed),id='k'+seed;let a='',b='',y='',defs='';
   if(v===0){const cx=140+r()*60,cy=160;a=`<circle cx="${f(cx)}" cy="${cy}" r="108"/>`;b=`<circle cx="${f(cx+96)}" cy="${cy-46}" r="72"/>`;for(let i=0;i<18;i++){const t=i/18*6.283;a+=`<circle cx="${f(cx+Math.cos(t)*155)}" cy="${f(cy+Math.sin(t)*100)}" r="${f(3+r()*5)}"/>`}y=`<circle cx="${f(cx-70)}" cy="${cy+60}" r="26"/>`}
   else if(v===1){defs=`<clipPath id="${id}"><circle cx="190" cy="155" r="118"/></clipPath>`;let s='';for(let yy=30;yy<290;yy+=18)s+=`<rect x="60" y="${yy}" width="280" height="9"/>`;a=`<g clip-path="url(#${id})">${s}</g>`;b=`<rect x="160" y="44" width="200" height="136" transform="rotate(${f(-14+r()*28)} 260 112)"/>`}
-  else if(v===2){for(let k=1;k<7;k++)a+=`<circle cx="0" cy="${H}" r="${k*52}" fill="none" stroke="var(--b)" stroke-width="20"/>`;b=`<circle cx="${f(285+r()*40)}" cy="${f(80+r()*30)}" r="70"/>`;y=`<circle cx="330" cy="235" r="22"/>`}
+  else if(v===2){for(let k=1;k<7;k++)a+=`<circle class="sb" cx="0" cy="${H}" r="${k*52}" stroke-width="20"/>`;b=`<circle cx="${f(285+r()*40)}" cy="${f(80+r()*30)}" r="70"/>`;y=`<circle cx="330" cy="235" r="22"/>`}
   else if(v===3){const px=110+r()*150,py=90+r()*110;for(let x=12;x<W;x+=20)for(let yy=12;yy<H;yy+=20){const rr=8.5*(1-Math.hypot(x-px,yy-py)/230);if(rr>.7)a+=`<circle cx="${x}" cy="${yy}" r="${f(rr)}"/>`}b=`<ellipse cx="${f(W-px+20)}" cy="${f(H-py+10)}" rx="96" ry="70"/>`}
   else if(v===4){for(let i=0;i<3;i++)a+=`<rect x="${60+i*70}" y="${50+i*35}" width="170" height="120" rx="10" transform="rotate(${f(-14+r()*28)} ${145+i*70} ${110+i*35})"/>`;b=`<rect x="${f(175+r()*30)}" y="72" width="150" height="150" rx="75"/>`;y=`<rect x="40" y="215" width="90" height="16" rx="8"/>`}
-  else{for(let i=0;i<5;i++){const y0=60+i*44,amp=12+r()*14,ph=r()*6;let d=`M-10 ${y0}`;for(let x=0;x<=W+20;x+=20)d+=`L${x} ${f(y0+Math.sin(x/55+ph)*amp)}`;a+=`<path d="${d}" fill="none" stroke="var(--b)" stroke-width="13" stroke-linejoin="round"/>`}b=`<circle cx="${f(250+r()*70)}" cy="105" r="62"/>`}
+  else{for(let i=0;i<5;i++){const y0=60+i*44,amp=12+r()*14,ph=r()*6;let d=`M-10 ${y0}`;for(let x=0;x<=W+20;x+=20)d+=`L${x} ${f(y0+Math.sin(x/55+ph)*amp)}`;a+=`<path class="sb" d="${d}" stroke-width="13" stroke-linejoin="round"/>`}b=`<circle cx="${f(250+r()*70)}" cy="105" r="62"/>`}
   return svg(W,H,defs,y,a,b);
 };
 
 const hero=()=>{
-  const W=1200,H=440;let a='',b='',y='';
-  for(let x=11;x<W;x+=22)for(let yy=11;yy<H;yy+=22){const rr=10*(1-Math.hypot(x-380,yy-250)/430);if(rr>.8)a+=`<circle cx="${x}" cy="${yy}" r="${f(rr)}"/>`}
-  a+=`<path d="M740 452A240 240 0 0 1 1220 452Z"/>`;
-  b=`<circle cx="575" cy="215" r="185"/>`;for(let i=0;i<5;i++)b+=`<rect x="760" y="${300+i*30}" width="460" height="12"/>`;
-  y=`<circle cx="905" cy="120" r="56"/>`;
+  const W=1200,H=380;let a='',b='',y='';
+  for(let x=11;x<W;x+=22)for(let yy=11;yy<H;yy+=22){const rr=10*(1-Math.hypot(x-380,yy-215)/420);if(rr>.8)a+=`<circle cx="${x}" cy="${yy}" r="${f(rr)}"/>`}
+  a+=`<path d="M740 392A240 240 0 0 1 1220 392Z"/>`;
+  b=`<circle cx="575" cy="190" r="165"/>`;for(let i=0;i<5;i++)b+=`<rect x="760" y="${250+i*28}" width="460" height="11"/>`;
+  y=`<circle cx="905" cy="100" r="50"/>`;
   return svg(W,H,'',y,a,b);
 };
 
 document.getElementById('hero').innerHTML=hero();
-document.getElementById('cart').innerHTML=plate(89,2);
 document.getElementById('yr').textContent=new Date().getFullYear();
-
-const grid=document.getElementById('grid'),chips=document.getElementById('chips');
-const TAGS=['All',...new Set(PROJECTS.flatMap(p=>p.tags))];
-let tag='All';
-const drawChips=()=>{chips.innerHTML=TAGS.map(t=>`<button class="chip" type="button" data-t="${esc(t)}" aria-pressed="${t===tag}">${esc(t)}</button>`).join('')};
-const drawGrid=()=>{
-  const list=PROJECTS.map((p,i)=>[p,i]).filter(([p])=>tag==='All'||p.tags.includes(tag));
-  grid.innerHTML=list.length?list.map(([p,i])=>`<article class="card"><div class="pa">${plate(p.seed,p.v)}</div><div class="ct"><h3><button type="button" data-i="${i}">${esc(p.t)}</button><span class="yr">${esc(p.year)}</span></h3><p class="rl">${esc(p.role)}</p><p>${esc(p.sum)}</p><p class="tg">${p.tags.map(esc).join(', ')}</p></div></article>`).join(''):`<p class="empty">No projects with this tag yet.</p>`;
-};
-chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;tag=c.dataset.t;drawChips();drawGrid()});
-
-const dlg=document.getElementById('dlg'),dc=document.getElementById('dc');
-const open=i=>{
-  const p=PROJECTS[i];if(!p)return;
-  dc.innerHTML=`<div class="dart">${plate(p.seed,p.v)}</div><div class="dbody"><h2 id="dt">${esc(p.t)}</h2><p class="dsum">${esc(p.sum)}</p><dl class="dmeta"><div><dt>Role</dt><dd>${esc(p.role)}</dd></div><div><dt>Year</dt><dd>${esc(p.year)}</dd></div><div><dt>Discipline</dt><dd>${p.tags.map(esc).join(', ')}</dd></div></dl>${p.notes.map(n=>`<p>${esc(n)}</p>`).join('')}${p.link?`<p><a href="${esc(p.link)}">Visit the project</a></p>`:''}</div>`;
-  if(dlg.showModal){dlg.showModal();dlg.scrollTop=0}else dlg.setAttribute('open','');
-};
-grid.addEventListener('click',e=>{const bt=e.target.closest('button[data-i]');if(bt)open(+bt.dataset.i)});
-document.getElementById('x').addEventListener('click',()=>dlg.close());
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
 const copy=document.getElementById('copy'),EMAIL=document.getElementById('mail').textContent.trim();
 copy.addEventListener('click',()=>{
   const done=t=>{copy.textContent=t;setTimeout(()=>copy.textContent='Copy email',2200)};
   try{navigator.clipboard.writeText(EMAIL).then(()=>done('Copied'),()=>done('Select the address to copy'))}catch(err){done('Select the address to copy')}
 });
-if(PROJECTS.length){document.getElementById('work').hidden=false;document.getElementById('navwork').hidden=false;drawChips();drawGrid()}
+
+if(PROJECTS.length){
+  const grid=document.getElementById('grid'),chips=document.getElementById('chips');
+  const TAGS=['All',...new Set(PROJECTS.flatMap(p=>p.tags))];let tag='All';
+  const draw=()=>{
+    chips.innerHTML=TAGS.map(t=>`<button class="chip" type="button" data-t="${esc(t)}" aria-pressed="${t===tag}">${esc(t)}</button>`).join('');
+    grid.innerHTML=PROJECTS.filter(p=>tag==='All'||p.tags.includes(tag)).map(p=>`<article><div class="pa">${plate(p.seed,p.v)}</div><div class="ct"><h3>${esc(p.t)}<span class="yr">${esc(p.year)}</span></h3><p class="rl">${esc(p.role)}</p><p>${esc(p.sum)}</p></div></article>`).join('');
+  };
+  chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){tag=c.dataset.t;draw()}});
+  document.getElementById('work').hidden=false;draw();
+}
 }
 </script>
 </body>
