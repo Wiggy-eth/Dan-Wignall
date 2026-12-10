@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dan Wignall</title>
-<meta name="description" content="Dan Wignall, business student specialising in marketing, open to a winter 2027 co-op. Projects in AI content, automation and trading research.">
+<meta name="description" content="Dan Wignall, Business Administration - Marketing co-op student at Conestoga College, open to a winter 2027 co-op in sales, business development, customer relations or marketing. Projects in AI content, automation and trading research.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -70,28 +70,34 @@ a.clip:hover,a.clip:focus-visible{transform:rotate(0) translateY(-4px)}
 .links span{color:var(--mute);font-weight:500}
 .count{color:var(--mute);margin:0}
 .cvw{border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}
-.cv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;align-items:start}
+.cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;align-items:start}
+.cv [data-k=skills]{grid-column:1/-1}
+.skg{border-bottom:1px solid var(--line)}
 .cv h3{position:relative;padding-left:30px;margin-bottom:12px}
 .cv h3::before,.cv h3::after{content:"";position:absolute;left:0;top:50%;width:15px;height:15px;margin-top:-7.5px;border-radius:50%;background:var(--d1,var(--b));mix-blend-mode:var(--blend)}
 .cv h3::after{left:9px;background:var(--d2,transparent)}
 .cv [data-k=exp]{--d1:var(--p)}
 .cv [data-k=skills]{--d2:var(--p)}
 .tl{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
-.tl li{padding:14px 0;border-top:1px solid var(--line)}
+.tl>li{padding:14px 0;border-top:1px solid var(--line)}
 .tl .when{font:500 12px/1.3 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
 .tl h4{font:700 18px/1.25 Archivo,"Arial Narrow",system-ui,sans-serif;letter-spacing:-.01em;margin:0}
 .tl p{margin:0 0 6px;font-size:16px}
 .tl p:last-child{margin-bottom:0}
 .tl .org{color:var(--mute);font-size:15px;margin:2px 0 6px}
-.sk{padding:14px 0;border-top:1px solid var(--line)}
-.sk .k{color:var(--mute);font-size:15px;margin:0 0 10px}
+.sk{display:grid;grid-template-columns:13em minmax(0,1fr);gap:8px 24px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.sk .k{color:var(--mute);font-size:15px;margin:0}
 .tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .tags li{padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:15px;line-height:1.35}
+.crs{list-style:none;margin:4px 0 0;padding:0}
+.crs li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;border-top:1px dotted var(--line);font-size:15px}
+.crs b{font-weight:700;white-space:nowrap}
+.crs .ip{color:var(--mute);font-weight:500}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
-@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cv{grid-template-columns:repeat(2,minmax(0,1fr))}.cv>:nth-child(3){grid-column:1/-1}}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid .wide{grid-column:auto}}
 @media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}.who{text-align:left}.grid,.cv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}.who{text-align:left}.grid,.cv,.sk{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.clip{transition:none}}
 </style>
 </head>
@@ -100,7 +106,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;fo
   <div class="wrap">
     <div class="head">
       <h1>Dan Wignall</h1>
-      <p class="who"><b>Business student, Marketing</b><span>Open to a winter 2027 co-op</span><br><a href="#work" id="navwork">See my work</a> · <a href="#contact">Contact</a></p>
+      <p class="who"><b>Marketing student, Conestoga College</b><span>Open to a winter 2027 co-op</span><br><a href="#work" id="navwork">See my work</a> · <a href="#contact">Contact</a></p>
     </div>
     <div class="art" id="hero" role="img" aria-label="Two-colour risograph-style print of overlapping circles and a halftone field"></div>
   </div>
@@ -124,7 +130,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;fo
   <div class="wrap two">
     <div>
       <h2>About</h2>
-      <p class="lede">I study business with a focus on marketing, and I'm looking for a winter 2027 co-op where I can work on real campaigns, research and brand projects.</p>
+      <p class="lede">I'm in Conestoga College's Business Administration - Marketing co-op program, looking for a winter 2027 co-op in sales, business development, customer relations or marketing.</p>
+      <p>I've worked customer-facing jobs since 2021, from catering events to leading a service crew and quoting jobs on site.</p>
       <p>Outside class I build things that run on their own: a content system that turns market signals into verified stories, weekly news digests, and trading research that tests ideas against evidence before any money goes in.</p>
     </div>
     <div id="contact">
@@ -170,13 +177,29 @@ const PROJECTS=[
   live:"",code:""},
 ];
 
-/* Résumé, newest first. edu and exp entries take when, what, where and an optional
-   one-line note; edu can also list courses. An empty list is left out, and the
-   section stays hidden until one has entries. */
+/* Résumé, newest first. exp and edu entries take when, what, where and an optional
+   one-line note; edu can also list courses as [name, grade]. An empty list is left
+   out, and the section stays hidden until one has entries. */
 const CV={
- edu:[],
- exp:[],
- skills:[],
+ exp:[
+  {when:"Nov 2025 - Present",what:"Catering Team Member",where:"Fergies Fine Foods \u00b7 also Jul 2021 - Sep 2022",
+   note:"Work with clients to pin down what each event needs, prepare and organize event materials, and help train new hires."},
+  {when:"Aug 2023 - May 2025",what:"Lead Technician",where:"Gladiator Pro Wash",
+   note:"Led a service crew, gave customers on-site quotes and suggested add-ons that fit what they needed."},
+  {when:"Sep 2022 - Aug 2023",what:"Line Cook",where:"Elora Brewing Company",
+   note:"Kept quality and timing consistent on a small team through busy services."},
+ ],
+ edu:[
+  {when:"Sep 2025 - Apr 2028",what:"Business Administration - Marketing (Co\u2011op)",where:"Conestoga College \u00b7 Advanced Diploma",note:"Program GPA 3.71",
+   courses:[["Sales","A+"],["Marketing Plans & Presentations","A+"],["Professional Writing Skills for Business","A+"],["Marketing Research","A"],["Business Mathematics I","A+"],["Professional Selling","In progress"]]},
+ ],
+ skills:[
+  {k:"Sales and clients",items:["Customer relations","Client communication","Relationship building","Sales support","On-site quoting","Upselling and cross-selling"]},
+  {k:"Marketing",items:["Marketing plans and presentations","Marketing research","Content strategy","Market and competitor monitoring"]},
+  {k:"Leadership and operations",items:["Team leadership","Event coordination","Training new hires","Problem solving"]},
+  {k:"Tools",items:["Microsoft Excel","Microsoft Word","Microsoft PowerPoint"]},
+  {k:"Built with AI coding agents",items:["Claude Code","Python","GitHub Actions","HTML, CSS and JavaScript"]},
+ ],
 };
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -220,11 +243,11 @@ if(PROJECTS.length){
   document.getElementById('work').hidden=false;draw();
 }
 
-const cols=[['edu','Education'],['exp','Experience'],['skills','Skills']].filter(([k])=>CV[k].length);
+const cols=[['exp','Experience'],['edu','Education'],['skills','Skills']].filter(([k])=>CV[k].length);
 if(cols.length){
-  const item=e=>`<li><p class="when">${esc(e.when)}</p><h4>${esc(e.what)}</h4>${e.where?`<p class="org">${esc(e.where)}</p>`:''}${e.note?`<p>${esc(e.note)}</p>`:''}${e.courses&&e.courses.length?`<p class="org">Courses: ${e.courses.map(esc).join(', ')}</p>`:''}</li>`;
+  const item=e=>`<li><p class="when">${esc(e.when)}</p><h4>${esc(e.what)}</h4>${e.where?`<p class="org">${esc(e.where)}</p>`:''}${e.note?`<p>${esc(e.note)}</p>`:''}${e.courses&&e.courses.length?`<p class="org" style="margin-top:12px">Course highlights</p><ul class="crs">${e.courses.map(([n,g])=>`<li><span>${esc(n)}</span>${g?`<b${/^[A-F][+-]?$/.test(g)?'':' class="ip"'}>${esc(g)}</b>`:''}</li>`).join('')}</ul>`:''}</li>`;
   const group=g=>`<div class="sk"><p class="k">${esc(g.k)}</p><ul class="tags">${g.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`;
-  document.getElementById('cv').innerHTML=cols.map(([k,label])=>`<div data-k="${k}"><h3>${label}</h3>${k==='skills'?CV.skills.map(group).join(''):`<ul class="tl">${CV[k].map(item).join('')}</ul>`}</div>`).join('');
+  document.getElementById('cv').innerHTML=cols.map(([k,label])=>`<div data-k="${k}"><h3>${label}</h3>${k==='skills'?`<div class="skg">${CV.skills.map(group).join('')}</div>`:`<ul class="tl">${CV[k].map(item).join('')}</ul>`}</div>`).join('');
   document.getElementById('navwork').insertAdjacentHTML('afterend',' · <a href="#resume">Résumé</a>');
   document.getElementById('resume').hidden=false;
 }
