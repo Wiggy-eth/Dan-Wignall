@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal → Story Engine · Dan Wignall</title>
+<meta name="description" content="An AI content operation for a fleet-telematics company, built as a case study on Zenduit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+  <a class="home" href="../../">Dan Wignall</a>
+  <nav aria-label="Main"><a href="../../#work">Work</a><a href="../../#resume">Résumé</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></nav>
+</div></header>
+<main id="main" class="wrap case">
+  <a class="back" href="../../#work"><span aria-hidden="true">←</span> All work</a>
+  <span class="meta">Content system · Automation · 2026</span>
+  <h1>Signal → Story Engine</h1>
+  <p class="lede">An AI content operation for a fleet-telematics company, built as a case study on Zenduit.</p>
+  <div class="acts"><a class="btn" href="https://wiggy-eth.github.io/signal-story-engine/" target="_blank" rel="noopener">Live system <span aria-hidden="true">↗</span></a><a class="btn" href="https://wiggy-eth.github.io/signal-story-engine/alerts/" target="_blank" rel="noopener">Alert triage tool <span aria-hidden="true">↗</span></a><a class="btn" href="https://github.com/Wiggy-eth/signal-story-engine" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a></div>
+  <div class="stats"><div><b>6</b><span>steps in the loop</span></div><div><b>70</b><span>automated tests</span></div><div><b>0</b><span>company figures used</span></div></div>
+  <figure class="shot"><img src="../../clips/story-engine.jpg" alt="Signal to Story Engine overview page" width="960" height="600" loading="lazy"></figure>
+  <section class="split"><h2>The problem</h2><p>A fleet-software company hears a lot: customer questions, industry news, what resellers are asked. Most content is still planned from a calendar instead, and claims about driver safety and privacy are easy to get wrong in public.</p></section><section class="split"><h2>What I built</h2><p>A six-step loop. It sweeps 10 public feeds, scores each signal on seven dimensions, and drafts posts, partner kits, a newsletter and video briefs. A claim gate blocks any unverified number, then the work is published, and replies are harvested back in as new signals. The step that feeds back into the start is what makes it an engine rather than a content calendar.</p></section><section class="split"><h2>What actually runs</h2><p>A weekly signal sweep on GitHub Actions that commits a dated digest. A claim gate that fails the build when a number appears without a source. A live alert-triage tool that ranks fleet alerts by how fast they start costing something, and shows its arithmetic.</p></section><figure class="shot"><img src="../../clips/alert-triage.jpg" alt="Alert triage tool ranking 26 sample fleet alerts down to 6 interruptions" width="960" height="600" loading="lazy"><figcaption>Alert triage tool ranking 26 sample fleet alerts down to 6 interruptions. Sample data, not real alerts.</figcaption></figure><section class="split"><h2>Results</h2><p>The claim gate failed four of the project's own assets the first time it ran. One finished LinkedIn post is deliberately left blocked, because its key number couldn't be sourced. No figure anywhere is attributed to Zenduit or its customers. Company facts are flagged for checking, and one was retired after it couldn't be confirmed.</p></section><section class="split"><h2>What I learned</h2><p>Offline tests can't see the real world. On the first live run, 8 of 16 feeds refused automated clients, and none of the tests could have known. Each dead feed is now recorded with the date it was checked instead of quietly patched over.</p></section>
+  <section class="split"><h2>Tools</h2><p>Python, JavaScript, GitHub Actions, scheduled AI routines, Higgsfield video briefs</p></section>
+  <nav class="pager" aria-label="More projects">
+    <a href="../../projects/business-idea-lab/"><span>← Previous</span>Business Idea Lab</a>
+    <a class="mid" href="../../#work">All work</a>
+    <a class="nx" href="../../projects/signal-tools/"><span>Next →</span>Signal Tools</a>
+  </nav>
+</main>
+<footer class="site"><div class="wrap bar">
+  <span>© <span class="yr">2026</span> Dan Wignall</span>
+  <nav aria-label="Footer"><a href="mailto:danwig2@gmail.com">danwig2@gmail.com</a><a href="https://www.linkedin.com/in/dan-wignall/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Wiggy-eth" target="_blank" rel="noopener">GitHub</a></nav>
+</div></footer>
+<script>{for(const e of document.querySelectorAll('.yr'))e.textContent=new Date().getFullYear()}</script>
+</body>
+</html>

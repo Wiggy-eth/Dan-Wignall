@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Tools · Dan Wignall</title>
+<meta name="description" content="Three small automations: a weekly news and markets digest, a claim checker for writing, and a notification ranker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+  <a class="home" href="../../">Dan Wignall</a>
+  <nav aria-label="Main"><a href="../../#work">Work</a><a href="../../#resume">Résumé</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></nav>
+</div></header>
+<main id="main" class="wrap case">
+  <a class="back" href="../../#work"><span aria-hidden="true">←</span> All work</a>
+  <span class="meta">Automation · Web tools · 2026</span>
+  <h1>Signal Tools</h1>
+  <p class="lede">Three small automations: a weekly news and markets digest, a claim checker for writing, and a notification ranker.</p>
+  <div class="acts"><a class="btn" href="https://wiggy-eth.github.io/signal-tools/" target="_blank" rel="noopener">Live digest <span aria-hidden="true">↗</span></a><a class="btn" href="https://wiggy-eth.github.io/signal-tools/triage/" target="_blank" rel="noopener">Triage tool <span aria-hidden="true">↗</span></a><a class="btn" href="https://github.com/Wiggy-eth/signal-tools" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a></div>
+  <div class="stats"><div><b>24</b><span>news feeds read weekly</span></div><div><b>17</b><span>tickers tracked</span></div><div><b>240</b><span>automated tests</span></div></div>
+  <figure class="shot"><img src="../../clips/signal-digest.jpg" alt="Signal digest page with market movers and ranked headlines" width="960" height="600" loading="lazy"></figure>
+  <section class="split"><h2>The problem</h2><p>Forty open tabs every Monday, writing that makes claims nobody checked, and notifications that all arrive with the same urgency.</p></section><section class="split"><h2>What I built</h2><p><b>Digest</b> reads 24 feeds and a 17-ticker watchlist every Monday. It ranks what it finds and publishes it as a searchable page, with a short email that points to it. Every item shows the four scores behind its rank. <b>Receipts</b> reads writing back to you and flags every sentence someone could ask you to back up: numbers, superlatives and "studies show". <b>Triage</b> ranks notifications by cost and urgency. On the sample inbox, 20 notifications become 3 interruptions.</p></section><section class="split"><h2>Design choices</h2><p>A feed or ticker that fails is named on the page, never silently dropped. Sources rank by how close they are to the event, not by prestige. The email is only an overview, built to work in every mail client, and everything interactive lives on the page.</p></section><figure class="shot"><img src="../../clips/notification-triage.jpg" alt="Notification triage tool ranking 20 sample notifications down to 3 interruptions" width="960" height="600" loading="lazy"><figcaption>Notification triage tool ranking 20 sample notifications down to 3 interruptions. Sample data, not real alerts.</figcaption></figure><section class="split"><h2>What I learned</h2><p>The first price source returned nothing usable from the build servers, 0 of 17 tickers, while every offline test passed. Switching to Yahoo got all 17. Because the code already refused to read an error page as data, a bad week could never look like a flat one.</p></section>
+  <section class="split"><h2>Tools</h2><p>Python standard library, Node.js, GitHub Actions, GitHub Pages</p></section>
+  <nav class="pager" aria-label="More projects">
+    <a href="../../projects/signal-story-engine/"><span>← Previous</span>Signal → Story Engine</a>
+    <a class="mid" href="../../#work">All work</a>
+    <a class="nx" href="../../projects/trading-research-lab/"><span>Next →</span>Trading Research Lab</a>
+  </nav>
+</main>
+<footer class="site"><div class="wrap bar">
+  <span>© <span class="yr">2026</span> Dan Wignall</span>
+  <nav aria-label="Footer"><a href="mailto:danwig2@gmail.com">danwig2@gmail.com</a><a href="https://www.linkedin.com/in/dan-wignall/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Wiggy-eth" target="_blank" rel="noopener">GitHub</a></nav>
+</div></footer>
+<script>{for(const e of document.querySelectorAll('.yr'))e.textContent=new Date().getFullYear()}</script>
+</body>
+</html>

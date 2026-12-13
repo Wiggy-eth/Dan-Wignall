@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading Research Lab · Dan Wignall</title>
+<meta name="description" content="A paper-trading system that tests strategies against real costs before any money is at risk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+  <a class="home" href="../../">Dan Wignall</a>
+  <nav aria-label="Main"><a href="../../#work">Work</a><a href="../../#resume">Résumé</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></nav>
+</div></header>
+<main id="main" class="wrap case">
+  <a class="back" href="../../#work"><span aria-hidden="true">←</span> All work</a>
+  <span class="meta">Data · Automation · Research · 2026</span>
+  <h1>Trading Research Lab</h1>
+  <p class="lede">A paper-trading system that tests strategies against real costs before any money is at risk.</p>
+  <div class="acts"><span class="private">Code is private. Everything runs on paper or demo accounts.</span></div>
+  <div class="stats"><div><b>25+</b><span>ideas tested</span></div><div><b>2001–2026</b><span>data where available</span></div><div><b>$0</b><span>real money at risk</span></div></div>
+  <figure class="shot"><img src="../../clips/trading-dashboard.jpg" alt="Dashboard of paper-trading books, each with its test result" width="960" height="600" loading="lazy"></figure>
+  <section class="split"><h2>The problem</h2><p>Most trading strategies look good in a backtest and fail once costs, slippage and hindsight are counted. I wanted a way to find that out before risking money, not after.</p></section><section class="split"><h2>What I built</h2><p>A copy-trading bot that runs as a background service with a local dashboard, with tabs for each bot, the research results and the logs. A strategy lab where every idea gets its pass rule committed before the test runs. Paper books for the ideas that pass. And a "front test" journal, where live calls are saved to version control before the outcome is known.</p></section><section class="split"><h2>Results</h2><p>Most ideas failed once costs were counted, across stocks, ETFs, forex, crypto, options and prediction markets. Opening-range breakouts had no edge. Forex trend-following lost money from 2014 to 2026. A model reading 38 indicators was slightly right before costs but not after. A few passed, including a crypto cash-and-carry trade and a 2× S&P 500 rule that only holds the index above its 200-day average, and those run on paper.</p></section><section class="split"><h2>What I learned</h2><p>Hindsight hides in the stock list. One rule made 21% a year on a list of today's big winners, and under 1% on the stocks my broker actually offers. Writing the pass rule first is what stops me from moving the goalposts.</p></section>
+  <section class="split"><h2>Tools</h2><p>Python, broker and exchange APIs (Interactive Brokers paper, TradeLocker demo, Hyperliquid), background services, local dashboard</p></section>
+  <nav class="pager" aria-label="More projects">
+    <a href="../../projects/signal-tools/"><span>← Previous</span>Signal Tools</a>
+    <a class="mid" href="../../#work">All work</a>
+    <a class="nx" href="../../projects/business-idea-lab/"><span>Next →</span>Business Idea Lab</a>
+  </nav>
+</main>
+<footer class="site"><div class="wrap bar">
+  <span>© <span class="yr">2026</span> Dan Wignall</span>
+  <nav aria-label="Footer"><a href="mailto:danwig2@gmail.com">danwig2@gmail.com</a><a href="https://www.linkedin.com/in/dan-wignall/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Wiggy-eth" target="_blank" rel="noopener">GitHub</a></nav>
+</div></footer>
+<script>{for(const e of document.querySelectorAll('.yr'))e.textContent=new Date().getFullYear()}</script>
+</body>
+</html>
