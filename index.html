@@ -4,256 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dan Wignall</title>
-<meta name="description" content="Dan Wignall, Business Administration - Marketing co-op student at Conestoga College, open to a winter 2027 co-op in sales, business development, customer relations or marketing. Projects in AI content, automation and trading research.">
+<meta name="description" content="Dan Wignall, Business Administration – Marketing co-op student at Conestoga College, open to a winter 2027 co-op.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE a personal site: confident, a little playful, compact
-   IDEA a risograph-printed card: two inks on white paper, overprinted
-   PICTURE a two-ink print across the first screen
-   COLOUR white paper, near-black ink, riso blue, fluorescent pink, yellow only in the print
-   TYPE Archivo expanded 900 display + Instrument Sans text
-   LAYOUT name and status on top, print beneath, then one band with about and contact side by side; phone stacks */
-:root{color-scheme:light;--bg:#fff;--ink:#15161c;--mute:#5a5d6b;--line:#e2e4ea;--b:#0078bf;--p:#ff48b0;--y:#ffe800;--panel:#f3f5f9;--blend:multiply}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101118;--ink:#eeeef3;--mute:#a3a6b5;--line:#272a38;--b:#2f9bff;--p:#ff5cbc;--y:#ffe14d;--panel:#181a26;--blend:screen}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#101118;--ink:#eeeef3;--mute:#a3a6b5;--line:#272a38;--b:#2f9bff;--p:#ff5cbc;--y:#ffe14d;--panel:#181a26;--blend:screen}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
-.wrap{max-width:1180px;margin-inline:auto}
-h1,h2,h3{font-family:Archivo,"Arial Narrow",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
-h2{font-size:clamp(28px,3.6vw,40px);font-stretch:112%;font-weight:800;line-height:1.05;margin-bottom:16px}
-h3{font-size:20px;font-weight:700;line-height:1.2}
-p{margin:0 0 12px}
-a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--p)}
-:focus-visible{outline:3px solid var(--p);outline-offset:3px}
-.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 40px;align-items:end}
-h1{font-size:clamp(46px,8.6vw,112px);font-stretch:122%;font-weight:900;line-height:.92;letter-spacing:-.035em}
-.who{text-align:right;margin:0;padding-bottom:6px;line-height:1.45}
-.who b{display:block;font-size:18px;font-weight:600}
-.who span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--p);margin-right:8px;vertical-align:1px}
-.art{position:relative;height:clamp(160px,22vw,280px);margin-top:clamp(18px,2.5vw,30px);background:var(--panel);overflow:hidden}
-.art svg,.pa svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ink{mix-blend-mode:var(--blend)}
-.cb{fill:var(--b)}.cp{fill:var(--p)}.cy{fill:var(--y)}.sb{fill:none;stroke:var(--b)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;font:600 16px/1 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:none;text-decoration:none;cursor:pointer;white-space:nowrap}
-.btn:hover{border-color:var(--b);color:var(--b)}
-.btn.solid{background:var(--ink);color:var(--bg)}
-.btn.solid:hover{background:var(--b);border-color:var(--b);color:#fff}
-.acts{display:flex;flex-wrap:wrap;gap:10px}
-.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 64px;border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}
-.lede{font-size:clamp(19px,2vw,22px);line-height:1.45;max-width:34em}
-.list{list-style:none;margin:0 0 20px;padding:0;border-bottom:1px solid var(--line)}
-.list li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-.list .k{color:var(--mute)}
-.list a{font-weight:600;overflow-wrap:anywhere}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:24px}
-
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:500 15px "Instrument Sans",system-ui,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px;align-items:start}
-.grid .wide{grid-column:span 2}
-.clip{position:relative;display:block;margin:0;background:#fdfdfb;padding:10px 10px 0;box-shadow:0 1px 2px rgba(20,22,40,.1),0 14px 28px -16px rgba(20,22,40,.45);transform:rotate(var(--r,0deg));transition:transform .25s ease;color:#15161c;text-decoration:none}
-.clip::before{content:"";position:absolute;z-index:1;top:-11px;left:50%;width:92px;height:24px;background:var(--t,var(--y));opacity:.8;transform:translateX(-50%) rotate(-4deg)}
-.clip img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:top;border:1px solid #e2e4ea;background:#f3f5f9}
-.clip figcaption{font:500 12px/1.3 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.04em;text-transform:uppercase;color:#5a5d6b;padding:9px 2px 10px}
-a.clip:hover,a.clip:focus-visible{transform:rotate(0) translateY(-4px)}
-.ct h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:18px}
-.yr{font:500 15px "Instrument Sans",system-ui,sans-serif;color:var(--mute);white-space:nowrap}
-.rl{color:var(--mute);margin:2px 0 6px;font-size:15px}
-.ct p{max-width:36em}
-.links{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600;font-size:15px}
-.links span{color:var(--mute);font-weight:500}
-.count{color:var(--mute);margin:0}
-.cvw{border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}
-.cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;align-items:start}
-.cv [data-k=skills]{grid-column:1/-1}
-.skg{border-bottom:1px solid var(--line)}
-.cv h3{position:relative;padding-left:30px;margin-bottom:12px}
-.cv h3::before,.cv h3::after{content:"";position:absolute;left:0;top:50%;width:15px;height:15px;margin-top:-7.5px;border-radius:50%;background:var(--d1,var(--b));mix-blend-mode:var(--blend)}
-.cv h3::after{left:9px;background:var(--d2,transparent)}
-.cv [data-k=exp]{--d1:var(--p)}
-.cv [data-k=skills]{--d2:var(--p)}
-.tl{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
-.tl>li{padding:14px 0;border-top:1px solid var(--line)}
-.tl .when{font:500 12px/1.3 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
-.tl h4{font:700 18px/1.25 Archivo,"Arial Narrow",system-ui,sans-serif;letter-spacing:-.01em;margin:0}
-.tl p{margin:0 0 6px;font-size:16px}
-.tl p:last-child{margin-bottom:0}
-.tl .org{color:var(--mute);font-size:15px;margin:2px 0 6px}
-.sk{display:grid;grid-template-columns:13em minmax(0,1fr);gap:8px 24px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
-.sk .k{color:var(--mute);font-size:15px;margin:0}
-.tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.tags li{padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:15px;line-height:1.35}
-.crs{list-style:none;margin:4px 0 0;padding:0}
-.crs li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;border-top:1px dotted var(--line);font-size:15px}
-.crs b{font-weight:700;white-space:nowrap}
-.crs .ip{color:var(--mute);font-weight:500}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
-@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.grid .wide{grid-column:auto}}
-@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}.who{text-align:left}.grid,.cv,.sk{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.clip{transition:none}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<main class="band" id="top">
-  <div class="wrap">
-    <div class="head">
-      <h1>Dan Wignall</h1>
-      <p class="who"><b>Marketing student, Conestoga College</b><span>Open to a winter 2027 co-op</span><br><a href="#work" id="navwork">See my work</a> · <a href="#contact">Contact</a></p>
-    </div>
-    <div class="art" id="hero" role="img" aria-label="Two-colour risograph-style print of overlapping circles and a halftone field"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+  <a class="home" href="">Dan Wignall</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#resume">Résumé</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<section class="wrap intro">
+  <h1>Dan Wignall</h1>
+  <p class="lede">Business Administration – Marketing co-op student at Conestoga College. I build automations, research tools and content systems, and test them before I trust them.</p>
+  <p class="status"><span class="dot" aria-hidden="true"></span>Open to a winter 2027 co-op</p>
+  <div class="acts"><a class="btn solid" href="#work">See my work</a><a class="btn" href="#resume">Résumé</a><a class="btn" href="mailto:danwig2@gmail.com">Email me</a></div>
+</section>
+<section class="wrap" id="work">
+  <h2>Work</h2>
+  <ul class="projects">
+    <li><a class="proj" href="projects/signal-story-engine/">
+      <div class="th"><img src="clips/story-engine.jpg" alt="Signal to Story Engine overview page" width="960" height="600" loading="lazy"></div>
+      <div class="pt"><span class="meta">Content system · Automation · 2026</span><h3>Signal → Story Engine</h3><p>An AI content operation for a fleet-telematics company, built as a case study on Zenduit.</p><span class="more">Read the case study <span aria-hidden="true">→</span></span></div>
+    </a></li>
+    <li><a class="proj" href="projects/signal-tools/">
+      <div class="th"><img src="clips/signal-digest.jpg" alt="Signal digest page with market movers and ranked headlines" width="960" height="600" loading="lazy"></div>
+      <div class="pt"><span class="meta">Automation · Web tools · 2026</span><h3>Signal Tools</h3><p>Three small automations: a weekly news and markets digest, a claim checker for writing, and a notification ranker.</p><span class="more">Read the case study <span aria-hidden="true">→</span></span></div>
+    </a></li>
+    <li><a class="proj" href="projects/trading-research-lab/">
+      <div class="th"><img src="clips/trading-dashboard.jpg" alt="Dashboard of paper-trading books, each with its test result" width="960" height="600" loading="lazy"></div>
+      <div class="pt"><span class="meta">Data · Automation · Research · 2026</span><h3>Trading Research Lab</h3><p>A paper-trading system that tests strategies against real costs before any money is at risk.</p><span class="more">Read the case study <span aria-hidden="true">→</span></span></div>
+    </a></li>
+    <li><a class="proj" href="projects/business-idea-lab/">
+      <div class="th"><div class="panel" aria-hidden="true"><b>20</b><span>business ideas scored against the same pass rules</span></div></div>
+      <div class="pt"><span class="meta">Business analysis · Automation · 2026</span><h3>Business Idea Lab</h3><p>A desk-testing tool that checks small-business ideas against real fees and ad costs before spending anything.</p><span class="more">Read the case study <span aria-hidden="true">→</span></span></div>
+    </a></li>
+  </ul>
+</section>
+<section class="wrap" id="resume">
+  <h2>Résumé</h2>
+  <div class="cvg">
+    <div><h3>Experience</h3><ol class="tl"><li><span class="when">Nov 2025 – Present</span><h4>Catering Team Member</h4><p class="org">Fergies Fine Foods · also Jul 2021 – Sep 2022</p><p>Work with clients to pin down what each event needs, prepare and organize event materials, and help train new hires.</p></li><li><span class="when">Aug 2023 – May 2025</span><h4>Lead Technician</h4><p class="org">Gladiator Pro Wash</p><p>Led a service crew, gave customers on-site quotes and suggested add-ons that fit what they needed.</p></li><li><span class="when">Sep 2022 – Aug 2023</span><h4>Line Cook</h4><p class="org">Elora Brewing Company</p><p>Kept quality and timing consistent on a small team through busy services.</p></li></ol></div>
+    <div><h3>Education</h3><ol class="tl"><li><span class="when">Sep 2025 – Apr 2028</span><h4>Business Administration – Marketing (Co-op)</h4><p class="org">Conestoga College · Advanced Diploma · Program GPA 3.71</p><p class="org">Course highlights</p><ul class="crs"><li><span>Sales</span><b>A+</b></li><li><span>Marketing Plans &amp; Presentations</span><b>A+</b></li><li><span>Professional Writing Skills for Business</span><b>A+</b></li><li><span>Marketing Research</span><b>A</b></li><li><span>Business Mathematics I</span><b>A+</b></li><li><span>Professional Selling</span><b class=ip>In progress</b></li></ul></li><li><span class="when">Dec 2026</span><h4>Email Marketing Simternship®</h4><p class="org">Conestoga College · Certificate of Completion</p><p>Built email marketing sequences in a hands-on simulation: chose the emails and the triggers that start each sequence, scheduled the sends, set if/then branches for when people leave, and tuned the sequence on its key metrics.</p></li></ol></div>
   </div>
+  <h3>Skills</h3>
+  <div class="skg"><div><h4>Sales and clients</h4><p>Customer relations, Client communication, Relationship building, Sales support, On-site quoting, Upselling and cross-selling</p></div><div><h4>Marketing</h4><p>Marketing plans and presentations, Marketing research, Email marketing sequences, Content strategy, Market and competitor monitoring</p></div><div><h4>Leadership and operations</h4><p>Team leadership, Event coordination, Training new hires, Problem solving</p></div><div><h4>Tools</h4><p>Microsoft Excel, Microsoft Word, Microsoft PowerPoint</p></div><div><h4>Technical</h4><p>Claude Code, Python, GitHub Actions, HTML, CSS and JavaScript</p></div></div>
+</section>
+<section class="wrap split" id="about">
+  <h2>About</h2>
+  <div>
+    <p>I'm in Conestoga College's Business Administration – Marketing co-op program, looking for a winter 2027 co-op in sales, business development, marketing or AI automation.</p>
+    <p>I've worked customer-facing jobs since 2021, from catering events to leading a service crew and quoting jobs on site.</p>
+    <p>Outside class I build things that run on their own. I use AI coding tools to build them. My part is deciding what to build, writing the tests it has to pass, and judging the results honestly, including when an idea fails.</p>
+  </div>
+</section>
+<section class="wrap split" id="contact">
+  <h2>Contact</h2>
+  <div>
+    <ul class="contact">
+      <li><span>Email</span><a href="mailto:danwig2@gmail.com">danwig2@gmail.com</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/dan-wignall/" target="_blank" rel="noopener">in/dan-wignall</a></li>
+      <li><span>GitHub</span><a href="https://github.com/Wiggy-eth" target="_blank" rel="noopener">Wiggy-eth</a></li>
+    </ul>
+    <button class="btn solid" id="copy" type="button" data-email="danwig2@gmail.com">Copy email</button>
+  </div>
+</section>
 </main>
-
-<section class="band" id="work" hidden>
-  <div class="wrap">
-    <div class="bar"><div><h2 style="margin-bottom:8px">Work</h2><p class="count">Things I've built and run, each with a live page or real output behind it.</p></div><div class="chips" id="chips" role="group" aria-label="Filter projects"></div></div>
-    <div class="grid" id="grid"></div>
-  </div>
-</section>
-
-<section class="band" id="resume" style="padding-top:0" aria-labelledby="resume-h" hidden>
-  <div class="wrap cvw">
-    <div class="bar"><div><h2 id="resume-h" style="margin-bottom:8px">Résumé</h2><p class="count">School, work and the tools I use.</p></div></div>
-    <div class="cv" id="cv"></div>
-  </div>
-</section>
-
-<section class="band" id="about" style="padding-top:0">
-  <div class="wrap two">
-    <div>
-      <h2>About</h2>
-      <p class="lede">I'm in Conestoga College's Business Administration - Marketing co-op program, looking for a winter 2027 co-op in sales, business development, customer relations or marketing.</p>
-      <p>I've worked customer-facing jobs since 2021, from catering events to leading a service crew and quoting jobs on site.</p>
-      <p>Outside class I build things that run on their own: a content system that turns market signals into verified stories, weekly news digests, and trading research that tests ideas against evidence before any money goes in.</p>
-    </div>
-    <div id="contact">
-      <h2>Contact</h2>
-      <ul class="list">
-        <li><span class="k">Email</span><a id="mail" href="mailto:danwig2@gmail.com">danwig2@gmail.com</a></li>
-        <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/dan-wignall/">in/dan-wignall</a></li>
-        <li><span class="k">GitHub</span><a href="https://github.com/Wiggy-eth">Wiggy-eth</a></li>
-      </ul>
-      <div class="acts">
-        <button class="btn solid" id="copy" type="button">Copy email</button>
-        <a class="btn" href="https://www.linkedin.com/in/dan-wignall/">Message on LinkedIn</a>
-      </div>
-    </div>
-  </div>
-  <footer class="wrap" style="margin-top:40px"><span>© <span id="yr">2026</span> Dan Wignall</span><a href="#top">Back to top</a></footer>
-</section>
-
-<script>
-{
-/* Each project shows as a clipping. img lives in clips/, cap is the label under it,
-   r tilts it, wide makes it span two columns. */
-const PROJECTS=[
- {t:"Signal \u2192 Story Engine",year:2026,role:"AI content operation, case study for a fleet-telematics company",tags:["Marketing","AI & automation"],
-  img:"clips/story-engine.jpg",cap:"The full system, live",r:-1.2,wide:true,tape:"y",
-  sum:"Nine signal sources feed a weekly story council. The stories it promotes become posts, partner kits, newsletters and case studies, and every claim has to be verified before it ships. A weekly sweep runs on GitHub Actions, and a claim gate fails the build when a number has no source.",
-  live:"https://wiggy-eth.github.io/signal-story-engine/",code:"https://github.com/Wiggy-eth/signal-story-engine"},
- {t:"Alert triage",year:2026,role:"Working tool inside the Story Engine",tags:["AI & automation"],
-  img:"clips/alert-triage.jpg",cap:"Sample data, not a real fleet",r:1.4,tape:"p",
-  sum:"Ranks fleet alerts by how fast they start costing something and shows the arithmetic for each one. On the sample set, 26 alerts become 6 interruptions.",
-  live:"https://wiggy-eth.github.io/signal-story-engine/alerts/",code:"https://github.com/Wiggy-eth/signal-story-engine/tree/main/alerts"},
- {t:"Signal digest",year:2026,role:"Weekly news and markets digest",tags:["AI & automation"],
-  img:"clips/signal-digest.jpg",cap:"Published every week",r:.9,tape:"p",
-  sum:"Reads 24 feeds across finance, politics, environment and tech plus a 17-stock watchlist, ranks what it finds and publishes a searchable page.",
-  live:"https://wiggy-eth.github.io/signal-tools/",code:"https://github.com/Wiggy-eth/signal-tools"},
- {t:"Notification triage",year:2026,role:"Tool for cutting notification noise",tags:["AI & automation"],
-  img:"clips/notification-triage.jpg",cap:"Try it with your own alerts",r:-1,tape:"y",
-  sum:"The same ranking idea applied to everyday notifications: 20 in, 3 that actually need you, and a reason for every one it keeps quiet.",
-  live:"https://wiggy-eth.github.io/signal-tools/triage/",code:"https://github.com/Wiggy-eth/signal-tools/tree/main/triage"},
- {t:"Trading bots",year:2026,role:"Paper-trading research project",tags:["Trading"],
-  img:"clips/trading-dashboard.jpg",cap:"Dashboard, paper money only",r:1.1,tape:"b",
-  sum:"Copy trading, arbitrage scanners and US ETF strategies, run side by side on paper accounts to find out with evidence whether any simple strategy is worth real money. One dashboard tracks every book against its test result.",
-  live:"",code:""},
-];
-
-/* Résumé, newest first. exp and edu entries take when, what, where and an optional
-   one-line note; edu can also list courses as [name, grade]. An empty list is left
-   out, and the section stays hidden until one has entries. */
-const CV={
- exp:[
-  {when:"Nov 2025 - Present",what:"Catering Team Member",where:"Fergies Fine Foods \u00b7 also Jul 2021 - Sep 2022",
-   note:"Work with clients to pin down what each event needs, prepare and organize event materials, and help train new hires."},
-  {when:"Aug 2023 - May 2025",what:"Lead Technician",where:"Gladiator Pro Wash",
-   note:"Led a service crew, gave customers on-site quotes and suggested add-ons that fit what they needed."},
-  {when:"Sep 2022 - Aug 2023",what:"Line Cook",where:"Elora Brewing Company",
-   note:"Kept quality and timing consistent on a small team through busy services."},
- ],
- edu:[
-  {when:"Dec 2026",what:"Email Marketing Simternship\u00ae",where:"Conestoga College \u00b7 Certificate of Completion",
-   note:"Built email marketing sequences in a hands-on simulation: chose the emails and the triggers that start each sequence, scheduled the sends, set if/then branches for when people leave, and tuned the sequence on its key metrics."},
-  {when:"Sep 2025 - Apr 2028",what:"Business Administration - Marketing (Co\u2011op)",where:"Conestoga College \u00b7 Advanced Diploma",note:"Program GPA 3.71",
-   courses:[["Sales","A+"],["Marketing Plans & Presentations","A+"],["Professional Writing Skills for Business","A+"],["Marketing Research","A"],["Business Mathematics I","A+"],["Professional Selling","In progress"]]},
- ],
- skills:[
-  {k:"Sales and clients",items:["Customer relations","Client communication","Relationship building","Sales support","On-site quoting","Upselling and cross-selling"]},
-  {k:"Marketing",items:["Marketing plans and presentations","Marketing research","Email marketing sequences","Content strategy","Market and competitor monitoring"]},
-  {k:"Leadership and operations",items:["Team leadership","Event coordination","Training new hires","Problem solving"]},
-  {k:"Tools",items:["Microsoft Excel","Microsoft Word","Microsoft PowerPoint"]},
-  {k:"Built with AI coding agents",items:["Claude Code","Python","GitHub Actions","HTML, CSS and JavaScript"]},
- ],
-};
-
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const f=n=>n.toFixed(1);
-const R=seed=>{let s=(seed*9301+49297)%2147483647||1;return()=>(s=s*16807%2147483647)/2147483647};
-const svg=(W,H,defs,y,a,b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${defs?`<defs>${defs}</defs>`:''}<g class="ink cy">${y}</g><g class="ink cb">${a}</g><g class="ink cp">${b}</g></svg>`;
-
-const hero=()=>{
-  const W=1200,H=380;let a='',b='',y='';
-  for(let x=11;x<W;x+=22)for(let yy=11;yy<H;yy+=22){const rr=10*(1-Math.hypot(x-380,yy-215)/420);if(rr>.8)a+=`<circle cx="${x}" cy="${yy}" r="${f(rr)}"/>`}
-  a+=`<path d="M740 392A240 240 0 0 1 1220 392Z"/>`;
-  b=`<circle cx="575" cy="190" r="165"/>`;for(let i=0;i<5;i++)b+=`<rect x="760" y="${250+i*28}" width="460" height="11"/>`;
-  y=`<circle cx="905" cy="100" r="50"/>`;
-  return svg(W,H,'',y,a,b);
-};
-
-document.getElementById('hero').innerHTML=hero();
-document.getElementById('yr').textContent=new Date().getFullYear();
-
-const copy=document.getElementById('copy'),EMAIL=document.getElementById('mail').textContent.trim();
-copy.addEventListener('click',()=>{
-  const done=t=>{copy.textContent=t;setTimeout(()=>copy.textContent='Copy email',2200)};
-  try{navigator.clipboard.writeText(EMAIL).then(()=>done('Copied'),()=>done('Select the address to copy'))}catch(err){done('Select the address to copy')}
-});
-
-if(PROJECTS.length){
-  const grid=document.getElementById('grid'),chips=document.getElementById('chips');
-  const TAGS=['All',...new Set(PROJECTS.flatMap(p=>p.tags))];let tag='All';
-  const draw=()=>{
-    chips.innerHTML=TAGS.map(t=>`<button class="chip" type="button" data-t="${esc(t)}" aria-pressed="${t===tag}">${esc(t)}</button>`).join('');
-    const tape={y:'var(--y)',p:'var(--p)',b:'var(--b)'};
-    grid.innerHTML=PROJECTS.filter(p=>tag==='All'||p.tags.includes(tag)).map(p=>{
-      const fig=`<img src="${esc(p.img)}" alt="Screenshot of ${esc(p.t)}" loading="lazy" width="960" height="600"><figcaption>${esc(p.cap)}</figcaption>`;
-      const style=`--r:${p.r}deg;--t:${tape[p.tape]||'var(--y)'}`;
-      const clip=p.live?`<a class="clip" href="${esc(p.live)}" style="${style}" aria-label="Open ${esc(p.t)}"><figure style="margin:0">${fig}</figure></a>`:`<figure class="clip" style="${style}">${fig}</figure>`;
-      const links=[p.live&&`<a href="${esc(p.live)}">Open it \u2197</a>`,p.code&&`<a href="${esc(p.code)}">Code</a>`].filter(Boolean).join('')||'<span>Code kept private</span>';
-      return `<article class="${p.wide&&tag==='All'?'wide':''}">${clip}<div class="ct"><h3>${esc(p.t)}<span class="yr">${esc(p.year)}</span></h3><p class="rl">${esc(p.role)}</p><p>${esc(p.sum)}</p><div class="links">${links}</div></div></article>`;
-    }).join('');
-  };
-  chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){tag=c.dataset.t;draw()}});
-  document.getElementById('work').hidden=false;draw();
-}
-
-const cols=[['exp','Experience'],['edu','Education'],['skills','Skills']].filter(([k])=>CV[k].length);
-if(cols.length){
-  const item=e=>`<li><p class="when">${esc(e.when)}</p><h4>${esc(e.what)}</h4>${e.where?`<p class="org">${esc(e.where)}</p>`:''}${e.note?`<p>${esc(e.note)}</p>`:''}${e.courses&&e.courses.length?`<p class="org" style="margin-top:12px">Course highlights</p><ul class="crs">${e.courses.map(([n,g])=>`<li><span>${esc(n)}</span>${g?`<b${/^[A-F][+-]?$/.test(g)?'':' class="ip"'}>${esc(g)}</b>`:''}</li>`).join('')}</ul>`:''}</li>`;
-  const group=g=>`<div class="sk"><p class="k">${esc(g.k)}</p><ul class="tags">${g.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`;
-  document.getElementById('cv').innerHTML=cols.map(([k,label])=>`<div data-k="${k}"><h3>${label}</h3>${k==='skills'?`<div class="skg">${CV.skills.map(group).join('')}</div>`:`<ul class="tl">${CV[k].map(item).join('')}</ul>`}</div>`).join('');
-  document.getElementById('navwork').insertAdjacentHTML('afterend',' · <a href="#resume">Résumé</a>');
-  document.getElementById('resume').hidden=false;
-}
-}
-</script>
+<script>{const b=document.getElementById('copy');b.addEventListener('click',()=>{const d=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copy email',2000)};try{navigator.clipboard.writeText(b.dataset.email).then(()=>d('Copied'),()=>d('Select the address to copy'))}catch(e){d('Select the address to copy')}})}</script>
+<footer class="site"><div class="wrap bar">
+  <span>© <span class="yr">2026</span> Dan Wignall</span>
+  <nav aria-label="Footer"><a href="mailto:danwig2@gmail.com">danwig2@gmail.com</a><a href="https://www.linkedin.com/in/dan-wignall/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Wiggy-eth" target="_blank" rel="noopener">GitHub</a></nav>
+</div></footer>
+<script>{for(const e of document.querySelectorAll('.yr'))e.textContent=new Date().getFullYear()}</script>
 </body>
 </html>
