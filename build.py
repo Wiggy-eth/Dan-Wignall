@@ -101,6 +101,7 @@ CV=dict(
  edu=[
   ('Sep 2025 – Apr 2028','Business Administration – Marketing (Co-op)','Conestoga College · Advanced Diploma · Program GPA 3.71',None,
    [('Sales','A+'),('Marketing Plans & Presentations','A+'),('Professional Writing Skills for Business','A+'),('Marketing Research','A'),('Business Mathematics I','A+'),('Professional Selling','In progress')]),
+  ('Dec 2026','AI Fluency: Framework and Foundations','Claude Academy (Anthropic) · Course Completion Badge','Covers the 4D framework for working with AI: delegation, description, discernment and diligence.',[],('Verify the badge','https://academy.claude.com/verify/ceb6a7d8808b62d0f643c6bac1ba48d3')),
   ('Dec 2026','Email Marketing Simternship®','Conestoga College · Certificate of Completion','Built email marketing sequences in a hands-on simulation: chose the emails and the triggers that start each sequence, scheduled the sends, set if/then branches for when people leave, and tuned the sequence on its key metrics.',[]),
  ],
  skills=[
@@ -110,9 +111,10 @@ CV=dict(
   ('Tools',['Microsoft Excel','Microsoft Word','Microsoft PowerPoint']),
   ('Technical',['Claude Code','Python','GitHub Actions','HTML, CSS and JavaScript']),
  ])
-def item(w,t,o,n,c=()):
+def item(w,t,o,n,c=(),link=None):
     crs=''.join(f'<li><span>{E(x)}</span><b{"" if g[0] in "ABCDF" else " class=ip"}>{E(g)}</b></li>' for x,g in c)
-    return f'<li><span class="when">{E(w)}</span><h4>{E(t)}</h4><p class="org">{E(o)}</p>'+(f'<p>{E(n)}</p>' if n else '')+(f'<p class="org">Course highlights</p><ul class="crs">{crs}</ul>' if crs else '')+'</li>'
+    lk=f'<p><a class="vlink" href="{E(link[1])}" target="_blank" rel="noopener">{E(link[0])} <span aria-hidden="true">↗</span></a></p>' if link else ''
+    return f'<li><span class="when">{E(w)}</span><h4>{E(t)}</h4><p class="org">{E(o)}</p>'+(f'<p>{E(n)}</p>' if n else '')+lk+(f'<p class="org">Course highlights</p><ul class="crs">{crs}</ul>' if crs else '')+'</li>'
 exp=''.join(item(*e) for e in CV['exp'])
 edu=''.join(item(*e) for e in CV['edu'])
 sk=''.join(f'<div><h4>{E(k)}</h4><p>{E(", ".join(v))}</p></div>' for k,v in CV['skills'])
