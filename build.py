@@ -101,7 +101,7 @@ CV=dict(
  edu=[
   ('Sep 2025 – Apr 2028','Business Administration – Marketing (Co-op)','Conestoga College · Advanced Diploma · Program GPA 3.71',None,
    [('Sales','A+'),('Marketing Plans & Presentations','A+'),('Professional Writing Skills for Business','A+'),('Marketing Research','A'),('Business Mathematics I','A+'),('Professional Selling','In progress')]),
-  ('Dec 2026','AI Fluency: Framework and Foundations','Claude Academy (Anthropic) · Course Completion Badge','Covers the 4D framework for working with AI: delegation, description, discernment and diligence.',[],('Verify the badge','https://academy.claude.com/verify/ceb6a7d8808b62d0f643c6bac1ba48d3')),
+  ('Dec 2026','Claude Academy course badges','Anthropic · AI Fluency: Framework and Foundations, Claude 101, Claude Code 101','Three Anthropic courses on working with AI: the 4D framework for AI fluency, using Claude day to day, and building with Claude Code.',[],[('Verify AI Fluency','https://academy.claude.com/verify/ceb6a7d8808b62d0f643c6bac1ba48d3'),('Verify Claude 101','https://academy.claude.com/verify/28e640ab563a07957f9dddb936da87cd'),('Verify Claude Code 101','https://academy.claude.com/verify/f71588d1c866b360d1ed91ba1aeb53eb')]),
   ('Dec 2026','Email Marketing Simternship®','Conestoga College · Certificate of Completion','Built email marketing sequences in a hands-on simulation: chose the emails and the triggers that start each sequence, scheduled the sends, set if/then branches for when people leave, and tuned the sequence on its key metrics.',[]),
  ],
  skills=[
@@ -113,7 +113,7 @@ CV=dict(
  ])
 def item(w,t,o,n,c=(),link=None):
     crs=''.join(f'<li><span>{E(x)}</span><b{"" if g[0] in "ABCDF" else " class=ip"}>{E(g)}</b></li>' for x,g in c)
-    lk=f'<p><a class="vlink" href="{E(link[1])}" target="_blank" rel="noopener">{E(link[0])} <span aria-hidden="true">↗</span></a></p>' if link else ''
+    lk=('<p class="vlinks">'+''.join(f'<a class="vlink" href="{E(u)}" target="_blank" rel="noopener">{E(t)} <span aria-hidden="true">↗</span></a>' for t,u in link)+'</p>') if link else ''
     return f'<li><span class="when">{E(w)}</span><h4>{E(t)}</h4><p class="org">{E(o)}</p>'+(f'<p>{E(n)}</p>' if n else '')+lk+(f'<p class="org">Course highlights</p><ul class="crs">{crs}</ul>' if crs else '')+'</li>'
 exp=''.join(item(*e) for e in CV['exp'])
 edu=''.join(item(*e) for e in CV['edu'])

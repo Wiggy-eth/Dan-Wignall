@@ -101,3 +101,4 @@ footer.site span{padding:14px 0}
 @media(max-width:760px){.cvg{grid-template-columns:minmax(0,1fr)}}
 .vlink{color:var(--ac);font-weight:500;font-size:15px;text-decoration:none}
 .vlink:hover{text-decoration:underline}
+.vlinks{display:flex;flex-wrap:wrap;gap:4px 18px}
