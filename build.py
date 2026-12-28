@@ -29,10 +29,11 @@ P=[
    ('Design choices','A feed or ticker that fails is named on the page, never silently dropped. Sources rank by how close they are to the event, not by prestige. The email is only an overview, built to work in every mail client, and everything interactive lives on the page.'),
    ('What I learned','The first price source returned nothing usable from the build servers, 0 of 17 tickers, while every offline test passed. Switching to Yahoo got all 17. Because the code already refused to read an error page as data, a bad week could never look like a flat one.')]),
  dict(slug='car-photos',title='Car Photos and Videos',year='2026',kind='Photography · Short video',
-  line='Phone photos and two short vertical videos of a 1991 BMW and a 2012 Audi S4, through rain, leaves, frost and snow.',
+  line='Phone photos and two fast-cut vertical edits of a 1991 BMW and a 2012 Audi S4, through rain, leaves, frost and snow.',
   img='car-photos.jpg',alt='Grey Audi S4 parked on fallen orange maple leaves',
   more='See the photos and videos',tools='Phone camera, AI video editing tools',links=[],
-  videos=[('audi-s4','2012 Audi S4','Ends where the weather does: on the floor mat.'),('bmw-1991','1991 BMW','Over 30 years old and still out in the snow.')],
+  videos=[('audi-s4','2012 Audi S4','Snow, rain, autumn leaves and northern lights, cut to the beat.'),('bmw-1991','1991 BMW','Snow, the engine bay and a red-lit barn, cut to the beat.')],
+  music='Music: “Relativity” by 1000 Handz (1000Handz.com), trimmed, <a href="https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-drum-bass-instrumentals/relativity/" target="_blank" rel="noopener">from Free Music Archive</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.',
   photos=[('audi-s4-floor-mat-snow','Driver side of an Audi S4 with snow on the ridged black floor mat'),
    ('audi-s4-autumn-leaves','Front of a grey Audi S4 on fallen orange maple leaves'),
    ('audi-s4-tail-lights-snow','Audi S4 at night with its tail lights turning the snow red'),
@@ -42,7 +43,7 @@ P=[
    ('audi-s4-frosted-rings','Audi rings on a trunk covered in thick frost'),
    ('audi-s4-northern-lights','Audi S4 at the roadside under red and green northern lights')],
   sections=[
-   ('How they were made','I shot every photo and clip on my phone. The videos were edited with AI tools, which cut the shots to a beat and added the text and colour. None of the images or footage are AI-generated, and licence plates are covered.')]),
+   ('How they were made','I shot every photo and clip on my phone. The videos were edited with AI tools, which timed the cuts to the music and added the speed ramps, transitions and colour. None of the images or footage are AI-generated, and licence plates are covered.')]),
  dict(slug='trading-research-lab',title='Trading Research Lab',year='2026',kind='Data · Automation · Research',
   line='A paper-trading system that tests strategies against real costs before any money is at risk.',
   img='trading-dashboard.jpg',alt='Dashboard of paper-trading books, each with its test result',
@@ -187,7 +188,7 @@ for i,p in enumerate(P):
     media=''
     if p.get('videos'):
         c=f'{base}clips/cars/'
-        media='<h2 class="mh">Videos</h2><div class="vids">'+''.join(f'<figure><video controls playsinline preload="none" poster="{c}{f}-poster.jpg" width="720" height="1280" aria-label="{E(t)} video"><source src="{c}{f}.mp4" type="video/mp4"></video><figcaption><b>{E(t)}</b> {E(n)}</figcaption></figure>' for f,t,n in p['videos'])+'</div><h2 class="mh">Photos</h2><div class="pics">'+''.join(f'<a href="{c}{f}.jpg" target="_blank" rel="noopener"><img src="{c}{f}.jpg" alt="{E(a)}" width="1200" height="1600" loading="lazy"></a>' for f,a in p['photos'])+'</div>'
+        media='<h2 class="mh">Videos</h2><div class="vids">'+''.join(f'<figure><video controls playsinline preload="none" poster="{c}{f}-poster.jpg" width="720" height="1280" aria-label="{E(t)} video"><source src="{c}{f}.mp4" type="video/mp4"></video><figcaption><b>{E(t)}</b> {E(n)}</figcaption></figure>' for f,t,n in p['videos'])+f'</div><p class="credit">{p["music"]}</p><h2 class="mh">Photos</h2><div class="pics">'+''.join(f'<a href="{c}{f}.jpg" target="_blank" rel="noopener"><img src="{c}{f}.jpg" alt="{E(a)}" width="1200" height="1600" loading="lazy"></a>' for f,a in p['photos'])+'</div>'
     parts=[f'<section class="split"><h2>{E(h)}</h2><p>{b}</p></section>' for h,b in p['sections']]
     if p.get('img2'):
         f2,a2=p['img2'];parts.insert(3,f'<figure class="shot"><img src="{base}clips/{f2}" alt="{E(a2)}" width="960" height="600" loading="lazy"><figcaption>{E(a2)}. Sample data, not real alerts.</figcaption></figure>')
