@@ -28,6 +28,19 @@ P=[
    ('What I built','<b>Digest</b> reads 24 feeds and a 17-ticker watchlist every Monday. It ranks what it finds and publishes it as a searchable page, with a short email that points to it. Every item shows the four scores behind its rank. <b>Receipts</b> reads writing back to you and flags every sentence someone could ask you to back up: numbers, superlatives and "studies show". <b>Triage</b> ranks notifications by cost and urgency. On the sample inbox, 20 notifications become 3 interruptions.'),
    ('Design choices','A feed or ticker that fails is named on the page, never silently dropped. Sources rank by how close they are to the event, not by prestige. The email is only an overview, built to work in every mail client, and everything interactive lives on the page.'),
    ('What I learned','The first price source returned nothing usable from the build servers, 0 of 17 tickers, while every offline test passed. Switching to Yahoo got all 17. Because the code already refused to read an error page as data, a bad week could never look like a flat one.')]),
+ dict(slug='car-photos',title='Car Photos',kind='Photography',
+  line='Phone photos of a 1991 BMW and a 2012 Audi S4, in snow, frost, autumn leaves and northern lights.',
+  img='car-photos.jpg',alt='Grey Audi S4 parked on fallen orange maple leaves',
+  more='See the photos',tools='Phone camera',links=[],
+  photos=[('audi-s4-autumn-leaves','Front of a grey Audi S4 on fallen orange maple leaves'),
+   ('audi-s4-floor-mat-snow','Driver side of an Audi S4 with snow on the ridged black floor mat'),
+   ('audi-s4-tail-lights-snow','Audi S4 at night with its tail lights turning the snow red'),
+   ('audi-s4-snowy-bridge','Close view of an Audi S4 headlight and grille beside a snowy steel bridge'),
+   ('bmw-1991-leaves-on-hood','White 1991 BMW with leaves on its open hood and headlights on'),
+   ('bmw-1991-red-barn','1991 BMW beside a barn at night in red light'),
+   ('audi-s4-frosted-rings','Audi rings on a trunk covered in thick frost'),
+   ('audi-s4-northern-lights','Audi S4 at the roadside under red and green northern lights')],
+  sections=[('How they were made','I shot every photo on my phone. Licence plates are covered for privacy.')]),
  dict(slug='trading-research-lab',title='Trading Research Lab',year='2026',kind='Data · Automation · Research',
   line='A paper-trading system that tests strategies against real costs before any money is at risk.',
   img='trading-dashboard.jpg',alt='Dashboard of paper-trading books, each with its test result',
@@ -90,7 +103,7 @@ def thumb(p,base):
 rows=''.join(f'''
     <li><a class="proj" href="projects/{p["slug"]}/">
       <div class="th">{thumb(p,"")}</div>
-      <div class="pt"><span class="meta">{E(p["kind"])} · {p["year"]}</span><h3>{E(p["title"])}</h3><p>{E(p["line"])}</p><span class="more">Read the case study <span aria-hidden="true">→</span></span></div>
+      <div class="pt"><span class="meta">{E(" · ".join(x for x in (p["kind"],p.get("year")) if x))}</span><h3>{E(p["title"])}</h3><p>{E(p["line"])}</p><span class="more">{E(p.get("more","Read the case study"))} <span aria-hidden="true">→</span></span></div>
     </a></li>''' for p in P)
 CV=dict(
  exp=[
@@ -167,7 +180,12 @@ for i,p in enumerate(P):
     prev=P[(i-1)%len(P)]; nxt=P[(i+1)%len(P)]; base='../../'
     links=''.join(f'<a class="btn" href="{u}" target="_blank" rel="noopener">{E(t)} <span aria-hidden="true">↗</span></a>' for t,u in p['links'])
     if p.get('private'): links+=f'<span class="private">{E(p["private"])}</span>'
-    stats=''.join(f'<div><b>{E(n)}</b><span>{E(t)}</span></div>' for n,t in p['stats'])
+    stats=''.join(f'<div><b>{E(n)}</b><span>{E(t)}</span></div>' for n,t in p.get('stats',()))
+    stats=f'<div class="stats">{stats}</div>' if stats else ''
+    media=''
+    if p.get('photos'):
+        c=f'{base}clips/cars/'
+        media='<div class="pics">'+''.join(f'<a href="{c}{f}.jpg" target="_blank" rel="noopener"><img src="{c}{f}.jpg" alt="{E(a)}" width="1200" height="1600" loading="lazy"></a>' for f,a in p['photos'])+'</div>'
     parts=[f'<section class="split"><h2>{E(h)}</h2><p>{b}</p></section>' for h,b in p['sections']]
     if p.get('img2'):
         f2,a2=p['img2'];parts.insert(3,f'<figure class="shot"><img src="{base}clips/{f2}" alt="{E(a2)}" width="960" height="600" loading="lazy"><figcaption>{E(a2)}. Sample data, not real alerts.</figcaption></figure>')
@@ -175,12 +193,12 @@ for i,p in enumerate(P):
     fig=f'<figure class="shot">{thumb(p,base)}</figure>' if p['img'] else ''
     page=HEAD.format(title=f'{p["title"]} · Dan Wignall',desc=p['line'],base=base)+f'''<main id="main" class="wrap case">
   <a class="back" href="{base}#work"><span aria-hidden="true">←</span> All work</a>
-  <span class="meta">{E(p["kind"])} · {p["year"]}</span>
+  <span class="meta">{E(" · ".join(x for x in (p["kind"],p.get("year")) if x))}</span>
   <h1>{E(p["title"])}</h1>
   <p class="lede">{E(p["line"])}</p>
-  <div class="acts">{links}</div>
-  <div class="stats">{stats}</div>
-  {fig}
+  {f'<div class="acts">{links}</div>' if links else ''}
+  {stats}
+  {media or fig}
   {secs}
   <section class="split"><h2>Tools</h2><p>{E(p["tools"])}</p></section>
   <nav class="pager" aria-label="More projects">
